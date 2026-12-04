@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Digital Habits for LinkedIn",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "A calmer, simpler LinkedIn: one-column feed, slim side menu, no sidebars or ads. Not affiliated with LinkedIn.",
   "permissions": ["storage"],
   "icons": {

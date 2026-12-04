@@ -145,6 +145,8 @@ ext.storage.local.get(['enabled', 'theme']).then((stored) => {
   enabled = stored.enabled ?? true;
   theme = validTheme(stored.theme);
   apply();
+  // The anonymous daily count (see background.js), only while the restyle is on.
+  if (enabled) ext.runtime.sendMessage({ type: 'usagePing' }).catch(() => {});
 });
 ext.storage.onChanged.addListener((changes) => {
   if (changes.enabled) enabled = changes.enabled.newValue ?? true;

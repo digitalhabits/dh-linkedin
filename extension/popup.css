@@ -97,6 +97,34 @@ h1 small {
   outline-offset: 2px;
 }
 
+/* The usage count switch, quiet, under the themes. */
+.usage {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.usage[hidden] {
+  display: none;
+}
+
+.usage input {
+  margin: 1px 0 0;
+  accent-color: var(--green);
+}
+
+.usage small {
+  display: block;
+  font-weight: 400;
+  color: rgba(27, 61, 74, 0.72);
+}
+
 fieldset {
   margin: 0;
   padding: 0;

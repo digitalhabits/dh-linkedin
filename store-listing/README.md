@@ -37,7 +37,8 @@ https://chrome.google.com/webstore/devconsole: the Centre's developer account (t
 
 1. New item → upload `dist/dh-linkedin-v0.7.0.zip`.
 2. Store listing: description, category, language English, the small promo tile,
-   the marquee, the two `screenshots/chrome` slides. The icon comes from the package.
+   the marquee, the two `screenshots/chrome` slides, and the store icon
+   `extension/icons/icon-128.png` (the store does not take it from the package).
 3. Privacy: single purpose, permission justifications, remote code "No", data
    usage: all from listing.md. The privacy policy URL.
 4. Distribution: Public, all regions.

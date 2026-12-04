@@ -32,7 +32,7 @@ Pick one of two looks in the extension's menu:
 
 You can switch it off at any time from the same menu, and LinkedIn looks as it always does.
 
-It collects nothing. The extension only changes how linkedin.com looks in your browser; your choice of look is kept in your browser, and nothing is sent anywhere.
+Private by design. The extension only changes how linkedin.com looks in your browser, and your choice of look is kept in your browser. To know how many people use it, it sends one anonymous count a day: a random number that changes every month, with nothing about you, your LinkedIn or your settings. You can turn the count off in the extension's menu.
 
 Made by the Centre for Digital Habits, who also make Digital Habits: Focus. The code is open: https://github.com/digitalhabits/dh-linkedin
 
@@ -97,7 +97,7 @@ Works in Safari on the Mac. After you open the app once, turn on Digital Habits 
 - Privacy policy URL: as above (Edge asks for one only if the answer is yes, but give it anyway).
 - Store logo: `promo/logo-300x300.png`. Small promo tile (optional): `promo/small-tile-440x280.png`.
 - Notes for certification:
-  > Restyles linkedin.com only. Sign in to any LinkedIn account and open https://www.linkedin.com/feed/ to see the one-column feed; click the toolbar button to switch between the two looks or turn it off. No data is collected or sent.
+  > Restyles linkedin.com only. Sign in to any LinkedIn account and open https://www.linkedin.com/feed/ to see the one-column feed; click the toolbar button to switch between the two looks or turn it off. No personal data is collected. Once a day it sends an anonymous count (a random id that changes every month) to plan.digitalhabits.org, which can be turned off in the menu.
 
 ## Firefox Add-ons
 
@@ -105,14 +105,14 @@ Works in Safari on the Mac. After you open the app once, turn on Digital Habits 
 - Licence: **All Rights Reserved** (no explicit licence for now; the repository has no LICENSE file).
 - Data collection: the manifest already says `"data_collection_permissions": { "required": ["none"] }`.
 - Source code: not needed. The package is not minified or built.
-- Notes to reviewer: the same as for Edge.
+- Notes to reviewer: the same as for Edge, but end with "No data is collected or sent." Firefox sends no count (`pingAllowed` in background.js returns false there), so the manifest keeps `required: ["none"]`.
 
 ## Mac App Store: App Privacy
 
-**Data Not Collected.**
+**Data Not Collected.** The daily count is anonymous: a random id that changes every month, not linked to the person, and not used for tracking, so Apple's definition of collected data should not cover it: check Focus's answer there and give the same.
 
 Export compliance: the app uses no encryption. `ITSAppUsesNonExemptEncryption = NO` is set in the project, so App Store Connect does not ask.
 
 Review notes:
 
-> This is a Safari web extension packaged in a Mac app. To test: open the app, then in Safari → Settings → Extensions turn on "Digital Habits for LinkedIn" and allow it on linkedin.com. Sign in to LinkedIn and open https://www.linkedin.com/feed/. The extension only changes how linkedin.com looks; it collects nothing. It is not affiliated with LinkedIn; the name says what it works with, as "for LinkedIn".
+> This is a Safari web extension packaged in a Mac app. To test: open the app, then in Safari → Settings → Extensions turn on "Digital Habits for LinkedIn" and allow it on linkedin.com. Sign in to LinkedIn and open https://www.linkedin.com/feed/. The extension only changes how linkedin.com looks; it collects no personal data, and sends only an anonymous daily count that can be turned off. It is not affiliated with LinkedIn; the name says what it works with, as "for LinkedIn".
