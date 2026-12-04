@@ -1,7 +1,10 @@
+// Firefox and Safari call the extension API `browser`; Chrome and Edge, `chrome`.
+const ext = globalThis.browser ?? chrome;
+
 const enabledBox = document.getElementById('enabled');
 const themes = document.getElementById('themes');
 
-chrome.storage.local.get(['enabled', 'theme']).then((stored) => {
+ext.storage.local.get(['enabled', 'theme']).then((stored) => {
   const enabled = stored.enabled ?? true;
   enabledBox.checked = enabled;
   themes.disabled = !enabled;
@@ -14,9 +17,9 @@ chrome.storage.local.get(['enabled', 'theme']).then((stored) => {
 
 enabledBox.addEventListener('change', () => {
   themes.disabled = !enabledBox.checked;
-  chrome.storage.local.set({ enabled: enabledBox.checked });
+  ext.storage.local.set({ enabled: enabledBox.checked });
 });
 
 themes.addEventListener('change', (event) => {
-  chrome.storage.local.set({ theme: event.target.value });
+  ext.storage.local.set({ theme: event.target.value });
 });

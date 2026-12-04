@@ -8,6 +8,8 @@
 // LinkedIn's class names are machine-generated and change between deploys, so
 // everything here and in the CSS hangs off roles, test ids and page structure.
 
+// Firefox and Safari call the extension API `browser`; Chrome and Edge, `chrome`.
+const ext = globalThis.browser ?? chrome;
 const root = document.documentElement;
 let enabled = true;
 const THEMES = ['cards', 'twitter'];
@@ -131,12 +133,12 @@ if (window.navigation) {
 }
 window.addEventListener('popstate', apply);
 
-chrome.storage.local.get(['enabled', 'theme']).then((stored) => {
+ext.storage.local.get(['enabled', 'theme']).then((stored) => {
   enabled = stored.enabled ?? true;
   theme = validTheme(stored.theme);
   apply();
 });
-chrome.storage.onChanged.addListener((changes) => {
+ext.storage.onChanged.addListener((changes) => {
   if (changes.enabled) enabled = changes.enabled.newValue ?? true;
   if (changes.theme) theme = validTheme(changes.theme.newValue);
   apply();

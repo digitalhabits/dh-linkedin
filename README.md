@@ -1,6 +1,6 @@
 # Digital Habits for LinkedIn
 
-A Chrome extension that makes the LinkedIn feed calmer and simpler: one column, with no sidebars or ads.
+A browser extension for Chrome, Edge and Firefox that makes the LinkedIn feed calmer and simpler: one column, with no sidebars or ads.
 
 Made by the not-for-profit [Centre for Digital Habits](https://digitalhabits.org).
 
@@ -32,20 +32,33 @@ This extension changes how LinkedIn looks. To hide the LinkedIn feed altogether,
 
 ## Install
 
-The extension is not yet in the Chrome Web Store. To install it from this repository:
+The extension is not yet in the browsers' add-on stores. To install it from this repository, first download or clone it. Then:
 
-1. Download or clone this repository.
-2. In Chrome, open `chrome://extensions` and switch on **Developer mode**.
-3. Click **Load unpacked** and choose the repository folder.
+- **Chrome or Edge:** open `chrome://extensions` (or `edge://extensions`), switch on **Developer mode**, click **Load unpacked** and choose the repository folder.
+- **Firefox** (version 128 or later): open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on…** and choose `manifest.json`. A temporary add-on is removed when Firefox closes.
 
-After you change the code, click the reload button on the extension's card at `chrome://extensions`, then reload LinkedIn.
+After you change the code, reload the extension from the same page, then reload LinkedIn.
+
+## Building for the stores
+
+```bash
+./scripts/build.sh
+```
+
+This writes two zips to `dist/`:
+
+- `dh-linkedin-v<version>.zip` for the Chrome Web Store and Firefox Add-ons
+- `dh-linkedin-edge-v<version>.zip` for Microsoft Edge Add-ons, which rejects the Firefox-only manifest keys
+
+The version comes from `manifest.json`.
 
 ## How it works
 
 - `content.js` runs on linkedin.com. On feed pages it sets attributes on `<html>` (`data-lt`, `data-lt-theme`) and marks ads, so that the stylesheet can apply.
 - `timeline.css` holds the layout and the themes. LinkedIn's class names are generated and change between releases, so the selectors use roles, test ids and page structure instead.
-- `popup.html`, `popup.css` and `popup.js` make up the toolbar popup. Settings are kept in `chrome.storage.local`.
+- `popup.html`, `popup.css` and `popup.js` make up the toolbar popup. Settings are kept in the extension's local storage.
 - `background.js` shows an "off" badge on the icon while the extension is switched off.
+- The scripts use `browser` where it exists (Firefox, Safari) and `chrome` otherwise.
 
 Because LinkedIn changes its pages often, parts of the layout can break after a LinkedIn update. Issues are welcome.
 
