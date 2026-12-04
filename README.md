@@ -1,6 +1,6 @@
 # Digital Habits for LinkedIn
 
-A browser extension for Chrome, Edge and Firefox that makes the LinkedIn feed calmer and simpler: one column, with no sidebars or ads.
+A browser extension for Chrome, Edge, Firefox and Safari on the Mac that makes LinkedIn calmer and simpler: a feed in one column, a slim menu on the left, and no sidebars or ads.
 
 Made by the not-for-profit [Centre for Digital Habits](https://digitalhabits.org).
 
@@ -37,8 +37,9 @@ This extension changes how LinkedIn looks. To hide the LinkedIn feed altogether,
 
 The extension is not yet in the browsers' add-on stores. To install it from this repository, first download or clone it. Then:
 
-- **Chrome or Edge:** open `chrome://extensions` (or `edge://extensions`), switch on **Developer mode**, click **Load unpacked** and choose the repository folder.
-- **Firefox** (version 128 or later): open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on…** and choose `manifest.json`. A temporary add-on is removed when Firefox closes.
+- **Chrome or Edge:** open `chrome://extensions` (or `edge://extensions`), switch on **Developer mode**, click **Load unpacked** and choose the `extension` folder.
+- **Firefox** (version 128 or later): open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on…** and choose `extension/manifest.json`. A temporary add-on is removed when Firefox closes.
+- **Safari** (macOS 14 or later): open `safari/Digital Habits for LinkedIn/Digital Habits for LinkedIn.xcodeproj` in Xcode and run it. The app tells Safari about the extension. Then turn it on in Safari's settings, under Extensions, and allow it on linkedin.com.
 
 After you change the code, reload the extension from the same page, then reload LinkedIn.
 
@@ -53,7 +54,15 @@ This writes two zips to `dist/`:
 - `dh-linkedin-v<version>.zip` for the Chrome Web Store and Firefox Add-ons
 - `dh-linkedin-edge-v<version>.zip` for Microsoft Edge Add-ons, which rejects the Firefox-only manifest keys
 
-The version comes from `manifest.json`.
+The version comes from `extension/manifest.json`.
+
+For the Mac App Store, archive the Xcode project in `safari/` (Product → Archive). Its version is set in the project (`MARKETING_VERSION`); keep it in step with the manifest.
+
+## Layout of this repository
+
+- `extension/`: the extension itself, shared by every browser
+- `safari/`: the Mac app that carries the extension into Safari. The Xcode project uses the files in `extension/` directly, so there is only one copy.
+- `scripts/build.sh`: builds the store zips
 
 ## How it works
 
@@ -71,4 +80,4 @@ The extension runs entirely in your browser. It needs no account, collects no da
 
 ## Credits
 
-The popup uses [Schibsted Grotesk](https://github.com/schibsted/schibsted-grotesk), under the SIL Open Font License (see `fonts/OFL.txt`).
+The popup uses [Schibsted Grotesk](https://github.com/schibsted/schibsted-grotesk), under the SIL Open Font License (see `extension/fonts/OFL.txt`).

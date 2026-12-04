@@ -14,8 +14,9 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+EXT="$ROOT/extension"
 OUT="$ROOT/dist"
-VERSION="$(node -p "require('$ROOT/manifest.json').version")"
+VERSION="$(node -p "require('$EXT/manifest.json').version")"
 
 FILES=(manifest.json background.js content.js timeline.css popup.html popup.css popup.js icons fonts)
 
@@ -24,11 +25,11 @@ MAIN="$OUT/dh-linkedin-v$VERSION.zip"
 EDGE="$OUT/dh-linkedin-edge-v$VERSION.zip"
 rm -f "$MAIN" "$EDGE"
 
-(cd "$ROOT" && zip -qr "$MAIN" "${FILES[@]}" -x "*.DS_Store")
+(cd "$EXT" && zip -qr "$MAIN" "${FILES[@]}" -x "*.DS_Store")
 
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
-(cd "$ROOT" && cp -R "${FILES[@]}" "$TMP/")
+(cd "$EXT" && cp -R "${FILES[@]}" "$TMP/")
 node -e "
   const fs = require('fs');
   const file = process.argv[1];

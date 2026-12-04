@@ -1,0 +1,633 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		D734814030C2ED4C00BEDD8C /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = D734813F30C2ED4C00BEDD8C /* AppDelegate.swift */; };
+		D734814430C2ED4C00BEDD8C /* Main.html in Resources */ = {isa = PBXBuildFile; fileRef = D734814230C2ED4C00BEDD8C /* Main.html */; };
+		D734814630C2ED4C00BEDD8C /* Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = D734814530C2ED4C00BEDD8C /* Icon.png */; };
+		D734814830C2ED4C00BEDD8C /* Style.css in Resources */ = {isa = PBXBuildFile; fileRef = D734814730C2ED4C00BEDD8C /* Style.css */; };
+		D734814A30C2ED4C00BEDD8C /* Script.js in Resources */ = {isa = PBXBuildFile; fileRef = D734814930C2ED4C00BEDD8C /* Script.js */; };
+		D734814C30C2ED4C00BEDD8C /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D734814B30C2ED4C00BEDD8C /* ViewController.swift */; };
+		D734814F30C2ED4C00BEDD8C /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = D734814D30C2ED4C00BEDD8C /* Main.storyboard */; };
+		D734815130C2ED4E00BEDD8C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = D734815030C2ED4E00BEDD8C /* Assets.xcassets */; };
+		D734815830C2ED4E00BEDD8C /* Digital Habits for LinkedIn Extension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = D734815730C2ED4E00BEDD8C /* Digital Habits for LinkedIn Extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		D734815D30C2ED4E00BEDD8C /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = D734815C30C2ED4E00BEDD8C /* SafariWebExtensionHandler.swift */; };
+		D734817230C2ED4E00BEDD8C /* popup.js in Resources */ = {isa = PBXBuildFile; fileRef = D734816930C2ED4E00BEDD8C /* popup.js */; };
+		D734817330C2ED4E00BEDD8C /* background.js in Resources */ = {isa = PBXBuildFile; fileRef = D734816A30C2ED4E00BEDD8C /* background.js */; };
+		D734817430C2ED4E00BEDD8C /* popup.html in Resources */ = {isa = PBXBuildFile; fileRef = D734816B30C2ED4E00BEDD8C /* popup.html */; };
+		D734817530C2ED4E00BEDD8C /* icons in Resources */ = {isa = PBXBuildFile; fileRef = D734816C30C2ED4E00BEDD8C /* icons */; };
+		D734817630C2ED4E00BEDD8C /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = D734816D30C2ED4E00BEDD8C /* manifest.json */; };
+		D734817730C2ED4E00BEDD8C /* popup.css in Resources */ = {isa = PBXBuildFile; fileRef = D734816E30C2ED4E00BEDD8C /* popup.css */; };
+		D734817830C2ED4E00BEDD8C /* content.js in Resources */ = {isa = PBXBuildFile; fileRef = D734816F30C2ED4E00BEDD8C /* content.js */; };
+		D734817930C2ED4E00BEDD8C /* fonts in Resources */ = {isa = PBXBuildFile; fileRef = D734817030C2ED4E00BEDD8C /* fonts */; };
+		D734817A30C2ED4E00BEDD8C /* timeline.css in Resources */ = {isa = PBXBuildFile; fileRef = D734817130C2ED4E00BEDD8C /* timeline.css */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		D734815930C2ED4E00BEDD8C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D734813430C2ED4C00BEDD8C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D734815630C2ED4E00BEDD8C;
+			remoteInfo = "Digital Habits for LinkedIn Extension";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		D734816430C2ED4E00BEDD8C /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				D734815830C2ED4E00BEDD8C /* Digital Habits for LinkedIn Extension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		D734813C30C2ED4C00BEDD8C /* Digital Habits for LinkedIn.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Digital Habits for LinkedIn.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		D734813F30C2ED4C00BEDD8C /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		D734814330C2ED4C00BEDD8C /* Base */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = Base; path = Base.lproj/Main.html; sourceTree = "<group>"; };
+		D734814530C2ED4C00BEDD8C /* Icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Icon.png; sourceTree = "<group>"; };
+		D734814730C2ED4C00BEDD8C /* Style.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = Style.css; sourceTree = "<group>"; };
+		D734814930C2ED4C00BEDD8C /* Script.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = Script.js; sourceTree = "<group>"; };
+		D734814B30C2ED4C00BEDD8C /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
+		D734814E30C2ED4C00BEDD8C /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		D734815030C2ED4E00BEDD8C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		D734815230C2ED4E00BEDD8C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		D734815730C2ED4E00BEDD8C /* Digital Habits for LinkedIn Extension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "Digital Habits for LinkedIn Extension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		D734815C30C2ED4E00BEDD8C /* SafariWebExtensionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariWebExtensionHandler.swift; sourceTree = "<group>"; };
+		D734815E30C2ED4E00BEDD8C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		D734816930C2ED4E00BEDD8C /* popup.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = popup.js; path = ../../../extension/popup.js; sourceTree = "<group>"; };
+		D734816A30C2ED4E00BEDD8C /* background.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = background.js; path = ../../../extension/background.js; sourceTree = "<group>"; };
+		D734816B30C2ED4E00BEDD8C /* popup.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = popup.html; path = ../../../extension/popup.html; sourceTree = "<group>"; };
+		D734816C30C2ED4E00BEDD8C /* icons */ = {isa = PBXFileReference; lastKnownFileType = folder; name = icons; path = ../../../extension/icons; sourceTree = "<group>"; };
+		D734816D30C2ED4E00BEDD8C /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = manifest.json; path = ../../../extension/manifest.json; sourceTree = "<group>"; };
+		D734816E30C2ED4E00BEDD8C /* popup.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; name = popup.css; path = ../../../extension/popup.css; sourceTree = "<group>"; };
+		D734816F30C2ED4E00BEDD8C /* content.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = content.js; path = ../../../extension/content.js; sourceTree = "<group>"; };
+		D734817030C2ED4E00BEDD8C /* fonts */ = {isa = PBXFileReference; lastKnownFileType = folder; name = fonts; path = ../../../extension/fonts; sourceTree = "<group>"; };
+		D734817130C2ED4E00BEDD8C /* timeline.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; name = timeline.css; path = ../../../extension/timeline.css; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		D734813930C2ED4C00BEDD8C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D734815430C2ED4E00BEDD8C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		D734813330C2ED4C00BEDD8C = {
+			isa = PBXGroup;
+			children = (
+				D734813E30C2ED4C00BEDD8C /* Digital Habits for LinkedIn */,
+				D734815B30C2ED4E00BEDD8C /* Digital Habits for LinkedIn Extension */,
+				D734813D30C2ED4C00BEDD8C /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		D734813D30C2ED4C00BEDD8C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D734813C30C2ED4C00BEDD8C /* Digital Habits for LinkedIn.app */,
+				D734815730C2ED4E00BEDD8C /* Digital Habits for LinkedIn Extension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		D734813E30C2ED4C00BEDD8C /* Digital Habits for LinkedIn */ = {
+			isa = PBXGroup;
+			children = (
+				D734813F30C2ED4C00BEDD8C /* AppDelegate.swift */,
+				D734814B30C2ED4C00BEDD8C /* ViewController.swift */,
+				D734814D30C2ED4C00BEDD8C /* Main.storyboard */,
+				D734815030C2ED4E00BEDD8C /* Assets.xcassets */,
+				D734815230C2ED4E00BEDD8C /* Info.plist */,
+				D734814130C2ED4C00BEDD8C /* Resources */,
+			);
+			path = "Digital Habits for LinkedIn";
+			sourceTree = "<group>";
+		};
+		D734814130C2ED4C00BEDD8C /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				D734814230C2ED4C00BEDD8C /* Main.html */,
+				D734814530C2ED4C00BEDD8C /* Icon.png */,
+				D734814730C2ED4C00BEDD8C /* Style.css */,
+				D734814930C2ED4C00BEDD8C /* Script.js */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		D734815B30C2ED4E00BEDD8C /* Digital Habits for LinkedIn Extension */ = {
+			isa = PBXGroup;
+			children = (
+				D734816830C2ED4E00BEDD8C /* Resources */,
+				D734815C30C2ED4E00BEDD8C /* SafariWebExtensionHandler.swift */,
+				D734815E30C2ED4E00BEDD8C /* Info.plist */,
+			);
+			path = "Digital Habits for LinkedIn Extension";
+			sourceTree = "<group>";
+		};
+		D734816830C2ED4E00BEDD8C /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				D734816930C2ED4E00BEDD8C /* popup.js */,
+				D734816A30C2ED4E00BEDD8C /* background.js */,
+				D734816B30C2ED4E00BEDD8C /* popup.html */,
+				D734816C30C2ED4E00BEDD8C /* icons */,
+				D734816D30C2ED4E00BEDD8C /* manifest.json */,
+				D734816E30C2ED4E00BEDD8C /* popup.css */,
+				D734816F30C2ED4E00BEDD8C /* content.js */,
+				D734817030C2ED4E00BEDD8C /* fonts */,
+				D734817130C2ED4E00BEDD8C /* timeline.css */,
+			);
+			name = Resources;
+			path = "Digital Habits for LinkedIn Extension";
+			sourceTree = SOURCE_ROOT;
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		D734813B30C2ED4C00BEDD8C /* Digital Habits for LinkedIn */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D734816530C2ED4E00BEDD8C /* Build configuration list for PBXNativeTarget "Digital Habits for LinkedIn" */;
+			buildPhases = (
+				D734813830C2ED4C00BEDD8C /* Sources */,
+				D734813930C2ED4C00BEDD8C /* Frameworks */,
+				D734813A30C2ED4C00BEDD8C /* Resources */,
+				D734816430C2ED4E00BEDD8C /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D734815A30C2ED4E00BEDD8C /* PBXTargetDependency */,
+			);
+			name = "Digital Habits for LinkedIn";
+			packageProductDependencies = (
+			);
+			productName = "Digital Habits for LinkedIn";
+			productReference = D734813C30C2ED4C00BEDD8C /* Digital Habits for LinkedIn.app */;
+			productType = "com.apple.product-type.application";
+		};
+		D734815630C2ED4E00BEDD8C /* Digital Habits for LinkedIn Extension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D734816130C2ED4E00BEDD8C /* Build configuration list for PBXNativeTarget "Digital Habits for LinkedIn Extension" */;
+			buildPhases = (
+				D734815330C2ED4E00BEDD8C /* Sources */,
+				D734815430C2ED4E00BEDD8C /* Frameworks */,
+				D734815530C2ED4E00BEDD8C /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Digital Habits for LinkedIn Extension";
+			packageProductDependencies = (
+			);
+			productName = "Digital Habits for LinkedIn Extension";
+			productReference = D734815730C2ED4E00BEDD8C /* Digital Habits for LinkedIn Extension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		D734813430C2ED4C00BEDD8C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2660;
+				LastUpgradeCheck = 2660;
+				TargetAttributes = {
+					D734813B30C2ED4C00BEDD8C = {
+						CreatedOnToolsVersion = 26.6;
+					};
+					D734815630C2ED4E00BEDD8C = {
+						CreatedOnToolsVersion = 26.6;
+					};
+				};
+			};
+			buildConfigurationList = D734813730C2ED4C00BEDD8C /* Build configuration list for PBXProject "Digital Habits for LinkedIn" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = D734813330C2ED4C00BEDD8C;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = D734813D30C2ED4C00BEDD8C /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				D734813B30C2ED4C00BEDD8C /* Digital Habits for LinkedIn */,
+				D734815630C2ED4E00BEDD8C /* Digital Habits for LinkedIn Extension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		D734813A30C2ED4C00BEDD8C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D734814630C2ED4C00BEDD8C /* Icon.png in Resources */,
+				D734814F30C2ED4C00BEDD8C /* Main.storyboard in Resources */,
+				D734814A30C2ED4C00BEDD8C /* Script.js in Resources */,
+				D734814430C2ED4C00BEDD8C /* Main.html in Resources */,
+				D734815130C2ED4E00BEDD8C /* Assets.xcassets in Resources */,
+				D734814830C2ED4C00BEDD8C /* Style.css in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D734815530C2ED4E00BEDD8C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D734817330C2ED4E00BEDD8C /* background.js in Resources */,
+				D734817A30C2ED4E00BEDD8C /* timeline.css in Resources */,
+				D734817530C2ED4E00BEDD8C /* icons in Resources */,
+				D734817730C2ED4E00BEDD8C /* popup.css in Resources */,
+				D734817630C2ED4E00BEDD8C /* manifest.json in Resources */,
+				D734817430C2ED4E00BEDD8C /* popup.html in Resources */,
+				D734817830C2ED4E00BEDD8C /* content.js in Resources */,
+				D734817230C2ED4E00BEDD8C /* popup.js in Resources */,
+				D734817930C2ED4E00BEDD8C /* fonts in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		D734813830C2ED4C00BEDD8C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D734814C30C2ED4C00BEDD8C /* ViewController.swift in Sources */,
+				D734814030C2ED4C00BEDD8C /* AppDelegate.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D734815330C2ED4E00BEDD8C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D734815D30C2ED4E00BEDD8C /* SafariWebExtensionHandler.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		D734815A30C2ED4E00BEDD8C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D734815630C2ED4E00BEDD8C /* Digital Habits for LinkedIn Extension */;
+			targetProxy = D734815930C2ED4E00BEDD8C /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		D734814230C2ED4C00BEDD8C /* Main.html */ = {
+			isa = PBXVariantGroup;
+			children = (
+				D734814330C2ED4C00BEDD8C /* Base */,
+			);
+			name = Main.html;
+			sourceTree = "<group>";
+		};
+		D734814D30C2ED4C00BEDD8C /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				D734814E30C2ED4C00BEDD8C /* Base */,
+			);
+			name = Main.storyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		D734815F30C2ED4E00BEDD8C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		D734816030C2ED4E00BEDD8C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		D734816230C2ED4E00BEDD8C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = JD647S9RT6;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Digital Habits for LinkedIn Extension/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Digital Habits for LinkedIn Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.7.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.digitalhabits.linkedin.Extension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		D734816330C2ED4E00BEDD8C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = JD647S9RT6;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Digital Habits for LinkedIn Extension/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Digital Habits for LinkedIn Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.7.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.digitalhabits.linkedin.Extension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		D734816630C2ED4E00BEDD8C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = JD647S9RT6;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Digital Habits for LinkedIn/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Digital Habits for LinkedIn";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSMainStoryboardFile = Main;
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.7.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.digitalhabits.linkedin;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		D734816730C2ED4E00BEDD8C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = JD647S9RT6;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Digital Habits for LinkedIn/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Digital Habits for LinkedIn";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSMainStoryboardFile = Main;
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.7.0;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = org.digitalhabits.linkedin;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		D734813730C2ED4C00BEDD8C /* Build configuration list for PBXProject "Digital Habits for LinkedIn" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D734815F30C2ED4E00BEDD8C /* Debug */,
+				D734816030C2ED4E00BEDD8C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D734816130C2ED4E00BEDD8C /* Build configuration list for PBXNativeTarget "Digital Habits for LinkedIn Extension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D734816230C2ED4E00BEDD8C /* Debug */,
+				D734816330C2ED4E00BEDD8C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D734816530C2ED4E00BEDD8C /* Build configuration list for PBXNativeTarget "Digital Habits for LinkedIn" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D734816630C2ED4E00BEDD8C /* Debug */,
+				D734816730C2ED4E00BEDD8C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = D734813430C2ED4C00BEDD8C /* Project object */;
+}

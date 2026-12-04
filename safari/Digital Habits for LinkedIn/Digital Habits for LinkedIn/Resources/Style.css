@@ -1,0 +1,84 @@
+* {
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
+    cursor: default;
+}
+
+/* Centre for Digital Habits colours, as in the extension's popup. */
+:root {
+    color-scheme: light;
+
+    --spacing: 16px;
+    --cream: #f5f1ea;
+    --ink: #1b3d4a;
+    --green: #005d53;
+}
+
+body {
+    background: var(--cream);
+    color: var(--ink);
+}
+
+h1 {
+    margin: 0;
+    font: 400 24px/1.2 Georgia, serif;
+}
+
+h1 small {
+    display: block;
+    margin-top: 4px;
+    font: 14px/1.2 -apple-system, sans-serif;
+    opacity: 0.72;
+}
+
+p {
+    max-width: 340px;
+    margin: 0;
+}
+
+.note {
+    font-size: 11px;
+    opacity: 0.6;
+}
+
+button {
+    padding: 6px 14px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--green);
+    color: #fff;
+}
+
+html {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    gap: var(--spacing);
+    margin: 0 calc(var(--spacing) * 2);
+    height: 100%;
+
+    font: -apple-system-short-body;
+    text-align: center;
+}
+
+body:not(.state-on, .state-off) :is(.state-on, .state-off) {
+    display: none;
+}
+
+body.state-on :is(.state-off, .state-unknown) {
+    display: none;
+}
+
+body.state-off :is(.state-on, .state-unknown) {
+    display: none;
+}
+
+button {
+    font-size: 1em;
+}

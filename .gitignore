@@ -3,3 +3,7 @@
 *.crx
 *.pem
 dist/
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
