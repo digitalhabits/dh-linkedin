@@ -1,0 +1,538 @@
+/*
+ * Digital Habits for LinkedIn
+ *
+ * Everything is scoped to html[data-lt="feed"], which content.js sets only on
+ * feed pages while the extension is switched on.
+ *
+ * LinkedIn's class names are machine-generated and change between deploys, so
+ * the selectors use roles, test ids and page structure instead.
+ */
+
+/* ── Layout sizes and fallback colours (used when LinkedIn is in dark mode) ── */
+
+html[data-lt="feed"] {
+  --lt-navw: 72px;            /* icon-only rail */
+  --lt-feedw: 600px;
+  /* Feed is centred in the window; the nav hangs off its left edge. */
+  --lt-left: max(0px, calc(50vw - var(--lt-feedw) / 2 - var(--lt-navw)));
+
+  --lt-bg: #fff;              /* page and nav */
+  --lt-col: transparent;      /* feed column */
+  --lt-bar: var(--lt-bg);     /* sticky tab bar */
+  --lt-line: #eff3f4;
+  --lt-text: #0f1419;
+  --lt-hover: rgba(15, 20, 25, 0.1);
+}
+
+/* LinkedIn's own dark mode: content.js switches the themes off (theme
+   "plain") and passes LinkedIn's card colour in as --lt-bg. */
+html[data-lt="feed"][data-lt-dark] {
+  --lt-line: #2f3336;
+  --lt-text: #e7e9ea;
+  --lt-hover: rgba(231, 233, 234, 0.1);
+}
+
+/* ── Centre for Digital Habits theme (palette from the website) ──────── */
+
+html[data-lt="feed"][data-lt-theme="cards"] {
+  --lt-bg: #f5f1ea;                       /* cream */
+  --lt-card: #fff;
+  --lt-surface: #fff;                     /* what post text sits on */
+  --lt-line: rgba(27, 61, 74, 0.16);      /* ink at 16% */
+  --lt-text: #1b3d4a;                     /* ink: nav and tabs */
+  --lt-post: #0f1419;                     /* post text: near-black, for reading */
+  --lt-hover: rgba(27, 61, 74, 0.08);
+  --lt-accent: #005d53;                   /* brand green */
+}
+
+/* ── Twitter palette (today's light mode) ─────────────────────────────── */
+
+html[data-lt="feed"][data-lt-theme="twitter"] {
+  --lt-bg: #f2f5f7;                       /* faint grey page around the column */
+  --lt-col: #fff;
+  --lt-bar: #fff;
+  --lt-card: #fff;
+  --lt-surface: #fff;
+  --lt-line: #eff3f4;
+  --lt-text: #0f1419;
+  --lt-dim: #536471;
+  --lt-hover: rgba(15, 20, 25, 0.1);
+  --lt-accent: #1d9bf0;                   /* Twitter blue */
+}
+
+/* Room for icon + label once the window is wide enough. */
+@media (min-width: 1120px) {
+  html[data-lt="feed"] {
+    --lt-navw: 250px;
+  }
+}
+
+html[data-lt="feed"] {
+  body {
+    background: var(--lt-bg) !important;
+  }
+
+  /* ── Top bar → left-hand nav ─────────────────────────────────────────── */
+
+  header {
+    position: fixed !important;
+    top: 0;
+    left: var(--lt-left);
+    width: var(--lt-navw);
+    height: 100vh;
+    z-index: 100;
+    background: var(--lt-bg) !important;
+    box-shadow: none !important;
+    border: 0 !important;
+  }
+
+  /* Give back the strip the top bar used to occupy. */
+  div:has(> header) {
+    height: 0 !important;
+    min-height: 0 !important;
+  }
+
+  div:has(> div > header) {
+    grid-template-rows: 0 minmax(0, 1fr) !important;
+  }
+
+  [data-testid="primary-nav"] {
+    height: 100%;
+    box-sizing: border-box;
+    padding: 4px 8px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: 0 !important;
+  }
+
+  /* Every wrapper between the bar and its links stacks vertically. */
+  [data-testid="primary-nav"] div:has(nav) {
+    display: flex !important;
+    flex: none !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 4px;
+    width: auto !important;
+    max-width: none !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* "For Business" app grid and the Premium upsell. */
+  [data-testid="primary-nav"] hr,
+  [data-testid="primary-nav"] hr ~ nav {
+    display: none !important;
+  }
+
+  /* Logo */
+  [data-testid="primary-nav"] > div > [role="button"]:first-child {
+    width: fit-content;
+    margin: 8px 0 4px 11px !important;
+  }
+
+  /* Search */
+  [data-testid="primary-nav"] > div > div:has([role="search"]) {
+    margin: 0 0 4px 0 !important;
+  }
+
+  /* LinkedIn sizes the search dropdown to the search box, which is now the
+     narrow nav column; let it float out over the feed at a readable width. */
+  [data-testid="typeahead-results-popover"] {
+    width: max-content !important; /* fits the five recent searches */
+    min-width: 400px !important;
+    max-width: calc(100vw - 16px) !important;
+  }
+
+  [data-testid="primary-nav"] nav ul {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 4px;
+    width: 100%;
+  }
+
+  [data-testid="primary-nav"] nav li {
+    width: 100%;
+  }
+
+  [data-testid="primary-nav"] nav li > :is(a, button) {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    width: fit-content !important;
+    min-width: 0 !important;
+    height: 50px !important;
+    margin: 0 !important;
+    justify-self: start !important;
+    align-self: flex-start !important;
+    padding: 0 13px !important;
+    border: 0 !important;
+    border-radius: 9999px;
+    color: var(--lt-text) !important;
+  }
+
+  [data-testid="primary-nav"] nav li > :is(a, button):hover {
+    background: var(--lt-hover);
+  }
+
+  /* LinkedIn's "current page" underline. */
+  [data-testid="primary-nav"] nav li > :is(a, button)::after {
+    display: none !important;
+  }
+
+  /* ── Page → single centred column ────────────────────────────────────── */
+
+  main {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  main > div {
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 0 0 calc(var(--lt-left) + var(--lt-navw)) !important;
+    padding: 0 !important;
+  }
+
+  main > div > div {
+    display: block !important;
+  }
+
+  /* Profile card, analytics, news, ads, footer links. */
+  main aside {
+    display: none !important;
+  }
+
+  main section {
+    box-sizing: border-box;
+    width: min(var(--lt-feedw), 100vw - var(--lt-navw));
+    min-height: 100vh;
+    border-inline: 1px solid var(--lt-line);
+    background: var(--lt-col);
+  }
+
+  /* ── "For you / Network" tabs: sticky, see-through ───────────────────── */
+
+  [componentkey="feed-tab-host_tab-bar"] {
+    position: sticky !important;
+    top: 0;
+    z-index: 50;
+    padding: 0 !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--lt-line) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: color-mix(in srgb, var(--lt-bar) 85%, transparent) !important;
+    backdrop-filter: blur(12px);
+  }
+
+  [componentkey="feed-tab-host_tab-bar"] div:has(> [role="button"]) {
+    display: flex !important;
+    width: 100%;
+  }
+
+  [componentkey="feed-tab-host_tab-bar"] [role="button"] {
+    flex: 1;
+    justify-content: center !important;
+    height: 53px !important;
+    font-size: 15px;
+  }
+
+  [componentkey="feed-tab-host_tab-bar"] [role="button"]:hover {
+    background: var(--lt-hover);
+  }
+
+  /* ── Posts: flat, divided by hairlines ───────────────────────────────── */
+
+  [componentkey^="container-update-list"] {
+    gap: 0 !important;
+    padding: 0 !important;
+  }
+
+  [componentkey^="container-update-list"] [role="listitem"] {
+    margin: 0 !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--lt-line) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  /* Ads */
+  [componentkey^="container-update-list"] [role="listitem"]:is([data-lt-promoted], [data-lt-house-ad]) {
+    display: none !important;
+  }
+
+  [componentkey^="container-update-list"] [data-testid="expandable-text-box"] {
+    font-size: 15px;
+    line-height: 20px;
+    color: var(--lt-post, var(--lt-text));
+  }
+}
+
+/* ── What the Digital Habits themes change beyond colour ─────────────── */
+
+/* Fonts are left as LinkedIn sets them (the system font): the themes change
+   colour and layout only. */
+html[data-lt="feed"]:is([data-lt-theme="cards"], [data-lt-theme="twitter"]) {
+
+  [componentkey^="container-update-list"] [role="listitem"] {
+    background: var(--lt-card) !important;
+  }
+
+  [data-testid="primary-nav"] [role="search"] input {
+    background: #fff !important;
+  }
+
+  /* The "… more" button paints its own white patch over the text. */
+  [componentkey^="container-update-list"] [data-testid="expandable-text-button"] {
+    background: var(--lt-surface) !important;
+  }
+
+  /* Brand green instead of LinkedIn blue: links and hashtags in post text,
+     plus whatever content.js found drawn in LinkedIn blue (Follow, Connect…). */
+  [componentkey^="container-update-list"] [data-testid="expandable-text-box"] :is(a, a *),
+  [componentkey^="container-update-list"] [data-lt-blue] {
+    color: var(--lt-accent) !important;
+  }
+
+  [componentkey="feed-tab-host_tab-bar"] div {
+    background-color: transparent !important;
+  }
+
+  [componentkey="feed-tab-host_tab-bar"] [role="button"] {
+    font-weight: 600;
+    color: var(--lt-text) !important;
+  }
+}
+
+/* "Cards": posts as separate white cards on the cream page. */
+html[data-lt="feed"][data-lt-theme="cards"] {
+  main section {
+    border-inline: 0;
+  }
+
+  [componentkey^="container-update-list"] {
+    padding: 12px 0 0 !important;
+  }
+
+  /* Spacing as a margin on each card, not a gap on the list: hidden ads
+     would otherwise still leave their gap behind. */
+  [componentkey^="container-update-list"] [role="listitem"] {
+    margin: 0 0 12px !important;
+    border: 1px solid var(--lt-line) !important;
+    border-radius: 8px !important;
+    overflow: hidden;
+  }
+}
+
+/* ── Twitter: layout and details beyond colour ───────────────────────── */
+
+html[data-lt="feed"][data-lt-theme="twitter"] {
+  /* Search: grey pill, no border. */
+  [data-testid="primary-nav"] [role="search"] input {
+    border: 0 !important;
+    border-radius: 9999px !important;
+    background: #eff3f4 !important;
+  }
+
+  /* Tabs: grey, the current one bold black over a blue underline. LinkedIn
+     marks the current tab only by giving the others a see-through underline. */
+  [componentkey="feed-tab-host_tab-bar"] [role="button"] {
+    color: var(--lt-dim) !important;
+  }
+
+  [componentkey="feed-tab-host_tab-bar"] [role="button"]:has(> div[data-lt-current]) {
+    font-weight: 700;
+    color: var(--lt-text) !important;
+  }
+
+  [componentkey="feed-tab-host_tab-bar"] [role="button"] > div[data-lt-current] {
+    border-bottom: 4px solid var(--lt-accent) !important;
+  }
+
+  /* Composer: a borderless "Start a post" field and blue attachment icons. */
+  [componentkey^="container-update-list"] [role="listitem"]:not([componentkey]):has(> div > div > div > a > figure) {
+    [role="button"][aria-label] > div {
+      border: 0 !important;
+      background: transparent !important;
+    }
+
+    [role="button"][aria-label] p {
+      font-size: 20px !important;
+      font-weight: 400 !important;
+      color: var(--lt-dim) !important;
+    }
+
+    :is([role="button"]:not([aria-label]), a) svg {
+      color: var(--lt-accent) !important;
+    }
+
+    :is([role="button"]:not([aria-label]), a) p {
+      font-size: 14px !important;
+      color: var(--lt-dim) !important;
+    }
+  }
+
+  /* "Sort by": just small grey text, no rule or page colour. */
+  [componentkey^="container-update-list"] [role="listitem"]:has(> [role="button"] hr) {
+    padding: 6px 16px !important;
+
+    div {
+      background: transparent !important;
+    }
+
+    hr {
+      visibility: hidden;
+    }
+  }
+
+  /* Posts. "Card" below is the column inside each post that stacks its
+     parts: (who liked it) / author row / text / media / action row. */
+
+  [role="listitem"][componentkey^="update-card"] > div > div {
+    padding-bottom: 4px;
+
+    /* No rule between "X likes this" and the post it belongs to. */
+    > hr {
+      display: none !important;
+    }
+
+    /* Avatar gutter: the whole post is indented to line up with the
+       author's name, and the author row is pulled back out, leaving the
+       avatar alone on the left. */
+    padding-left: 56px;
+
+    > div:has(> div:first-child > div > a) {
+      width: calc(100% + 56px);
+      margin-left: -56px !important;
+      padding-top: 10px !important;
+    }
+
+    /* Media: inset, rounded, hairline border. Not link cards (they carry a
+       title and have their own frame) and not the action row. Video sits
+       one wrapper deeper. */
+    > div:has(figure, video):not(:has(p), :has(> button), :has(> div:only-child video)),
+    > div:has(> div:only-child video) > div {
+      margin: 8px 16px 4px 12px !important;
+      border: 1px solid #cfd9de;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    /* Follow / Connect: Twitter's black pill. */
+    > div:has(> div:first-child > div > a) button:has([data-lt-blue]) {
+      align-self: flex-start;
+      height: 32px !important;
+      min-height: 0 !important;
+      margin: 2px 8px 0 0 !important;
+      padding: 0 16px !important;
+      border: 0 !important;
+      border-radius: 9999px !important;
+      background: var(--lt-text) !important;
+      font-weight: 700;
+
+      &:hover {
+        background: #272c30 !important;
+      }
+
+      [data-lt-blue],
+      svg {
+        color: #fff !important;
+      }
+    }
+
+    /* Action row, Twitter order: reply, repost, like, share — grey, spread
+       out, each lighting up in its own colour. The "act as…" switcher moves
+       to the far right. */
+    > div:has(> a + div + button + button) {
+      justify-content: flex-start !important;
+
+      > button:nth-of-type(1) { order: 1; }  /* comment */
+      > button:nth-of-type(2) { order: 2; }  /* repost */
+      > div:nth-of-type(1) { order: 3; }     /* reaction */
+      > a:nth-of-type(2) { order: 4; }       /* send */
+      > div:nth-of-type(2) { order: 5; flex: 1; }
+      > a:last-child { order: 6; }           /* reactions summary */
+      > a:first-child { order: 7; }          /* act as… */
+
+      > button,
+      > div:nth-of-type(1),
+      > a:nth-of-type(2) {
+        min-width: 96px;
+        justify-content: flex-start !important;
+      }
+
+      > :is(button, div:nth-of-type(1), a:nth-of-type(2)) :is(span, svg) {
+        color: var(--lt-dim);
+      }
+
+      > button:nth-of-type(1):hover :is(span, svg) { color: #1d9bf0; }
+      > button:nth-of-type(2):hover :is(span, svg) { color: #00ba7c; }
+      > div:nth-of-type(1):hover :is(span, svg) { color: #f91880; }
+      > a:nth-of-type(2):hover :is(span, svg) { color: #1d9bf0; }
+    }
+  }
+}
+
+/* "Sort by" row in the Digital Habits theme: a proper slim white card
+   (LinkedIn paints its own page colour inside it and draws a rule across). */
+html[data-lt="feed"][data-lt-theme="cards"] [componentkey^="container-update-list"] [role="listitem"]:has(> [role="button"] hr) {
+  padding: 8px 12px !important;
+
+  div {
+    background: transparent !important;
+  }
+
+  hr {
+    visibility: hidden;
+  }
+}
+
+/* Labels next to the icons, once the nav is wide enough to hold them. */
+@media (min-width: 1120px) {
+  html[data-lt="feed"] {
+    [data-testid="primary-nav"] {
+      padding-right: 16px !important;
+    }
+
+    /* Search box fills the nav column instead of keeping its top-bar width. */
+    [data-testid="primary-nav"] > div > div:has([role="search"]),
+    [data-testid="primary-nav"] [role="search"],
+    [data-testid="primary-nav"] [role="search"] > div,
+    [data-testid="primary-nav"] [role="search"] input {
+      box-sizing: border-box !important;
+      width: 100% !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+    }
+
+    [data-testid="primary-nav"] nav li > :is(a, button) {
+      gap: 20px;
+      padding-right: 24px !important;
+    }
+
+    [data-testid="primary-nav"] nav li > :is(a, button) > span:last-child,
+    [data-testid="primary-nav"] nav li > :is(a, button) > span:last-child > span {
+      position: static !important;
+      display: inline-flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      width: auto !important;
+      height: auto !important;
+      margin: 0 !important;
+      overflow: visible !important;
+      clip: auto !important;
+      clip-path: none !important;
+      white-space: nowrap !important;
+      font-size: 20px !important;
+      line-height: 24px !important;
+      color: inherit !important;
+    }
+
+    [data-testid="primary-nav"] nav li > [aria-current] span {
+      font-weight: 700 !important;
+    }
+  }
+}

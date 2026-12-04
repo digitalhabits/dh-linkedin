@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Digital Habits for LinkedIn</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <img src="icons/icon.svg" alt="" width="32" height="32" />
+      <h1>Digital Habits<small>for LinkedIn</small></h1>
+      <label class="switch" title="Switch the restyle on or off">
+        <input type="checkbox" id="enabled" />
+        <span></span>
+      </label>
+    </header>
+
+    <fieldset id="themes">
+      <legend>Theme</legend>
+
+      <label class="theme">
+        <input type="radio" name="theme" value="cards" />
+        <span class="swatch cards" style="--page: #f5f1ea; --post: #fff; --accent: #005d53"><i></i><i></i></span>
+        <span class="text"><b>Digital Habits</b><small>Cream page, posts as white cards</small></span>
+      </label>
+
+      <label class="theme">
+        <input type="radio" name="theme" value="twitter" />
+        <span class="swatch" style="--page: #fff; --post: #fff; --accent: #1d9bf0"><i></i><i></i></span>
+        <span class="text"><b>Twitter</b><small>White, hairlines, Twitter blue</small></span>
+      </label>
+    </fieldset>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

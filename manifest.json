@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Digital Habits for LinkedIn",
+  "version": "0.6.1",
+  "description": "A calmer, simpler LinkedIn feed: one column, no sidebars or ads. Not affiliated with or endorsed by LinkedIn.",
+  "permissions": ["storage"],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Digital Habits for LinkedIn",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://www.linkedin.com/*"],
+      "css": ["timeline.css"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
