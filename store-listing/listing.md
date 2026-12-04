@@ -68,7 +68,7 @@ Works in Safari on the Mac. After you open the app once, turn on Digital Habits 
 
 ## Links
 
-- Website / support: https://github.com/digitalhabits/dh-linkedin (until there is a page at digitalhabits.org/tools/linkedin)
+- Website / support: https://github.com/digitalhabits/dh-linkedin (no page on digitalhabits.org for now)
 - Support email: the Centre's usual support address
 - Privacy policy: https://digitalhabits.org/privacy-policy#tools: **needs an entry for this extension first** (see the checklist)
 
