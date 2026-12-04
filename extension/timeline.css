@@ -112,6 +112,20 @@ html[data-lt] {
     grid-template-rows: 0 minmax(0, 1fr) !important;
   }
 
+  /* The bar is as tall as the window but its links only fill the top. The
+     feed scrolls in a box of its own, not the page, so the empty part of
+     the bar would swallow the scroll wheel: let the pointer through it to the
+     page underneath, and catch it only on what the bar holds. */
+  header:has([data-testid="primary-nav"]),
+  [data-testid="primary-nav"] {
+    pointer-events: none;
+  }
+
+  header:has([data-testid="primary-nav"]) > :not([data-testid="primary-nav"]),
+  [data-testid="primary-nav"] > * {
+    pointer-events: auto;
+  }
+
   [data-testid="primary-nav"] {
     height: 100%;
     box-sizing: border-box;
@@ -213,6 +227,11 @@ html[data-lt] {
     background: transparent !important;
     border: 0 !important;
     box-shadow: none !important;
+    pointer-events: none; /* as above: scrolling goes through the empty part */
+  }
+
+  .global-nav > * {
+    pointer-events: auto;
   }
 
   .global-nav__content {
