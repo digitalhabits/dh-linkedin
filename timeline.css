@@ -1,8 +1,12 @@
 /*
  * Digital Habits for LinkedIn
  *
- * Everything is scoped to html[data-lt="feed"], which content.js sets only on
- * feed pages while the extension is switched on.
+ * Everything is scoped to html[data-lt], which content.js sets while the
+ * extension is switched on:
+ *   data-lt="feed"  pages that are a list of posts (feed, notifications…):
+ *                   the full treatment, one centred column
+ *   data-lt="page"  every other page: the same nav rail and page colour, with
+ *                   LinkedIn's own layout beside it
  *
  * LinkedIn's class names are machine-generated and change between deploys, so
  * the selectors use roles, test ids and page structure instead.
@@ -10,9 +14,10 @@
 
 /* ── Layout sizes and fallback colours (used when LinkedIn is in dark mode) ── */
 
-html[data-lt="feed"] {
+html[data-lt] {
   --lt-navw: 72px;            /* icon-only rail */
   --lt-feedw: 600px;
+  --lt-pagew: 1128px;         /* LinkedIn's own page width */
   /* Feed is centred in the window; the nav hangs off its left edge. */
   --lt-left: max(0px, calc(50vw - var(--lt-feedw) / 2 - var(--lt-navw)));
 
@@ -24,9 +29,18 @@ html[data-lt="feed"] {
   --lt-hover: rgba(15, 20, 25, 0.1);
 }
 
+/* Other pages: the nav stays where it is on the feed while LinkedIn's page
+   still fits beside it; in narrower windows it moves left to make room. */
+html[data-lt="page"] {
+  --lt-left: max(0px, min(
+    calc(50vw - var(--lt-feedw) / 2 - var(--lt-navw)),
+    calc(100vw - var(--lt-navw) - 48px - var(--lt-pagew))
+  ));
+}
+
 /* LinkedIn's own dark mode: content.js switches the themes off (theme
    "plain") and passes LinkedIn's card colour in as --lt-bg. */
-html[data-lt="feed"][data-lt-dark] {
+html[data-lt][data-lt-dark] {
   --lt-line: #2f3336;
   --lt-text: #e7e9ea;
   --lt-hover: rgba(231, 233, 234, 0.1);
@@ -34,7 +48,7 @@ html[data-lt="feed"][data-lt-dark] {
 
 /* ── Centre for Digital Habits theme (palette from the website) ──────── */
 
-html[data-lt="feed"][data-lt-theme="cards"] {
+html[data-lt][data-lt-theme="cards"] {
   --lt-bg: #f5f1ea;                       /* cream */
   --lt-card: #fff;
   --lt-surface: #fff;                     /* what post text sits on */
@@ -47,7 +61,7 @@ html[data-lt="feed"][data-lt-theme="cards"] {
 
 /* ── Twitter palette (today's light mode) ─────────────────────────────── */
 
-html[data-lt="feed"][data-lt-theme="twitter"] {
+html[data-lt][data-lt-theme="twitter"] {
   --lt-bg: #f2f5f7;                       /* faint grey page around the column */
   --lt-col: #fff;
   --lt-bar: #fff;
@@ -62,37 +76,39 @@ html[data-lt="feed"][data-lt-theme="twitter"] {
 
 /* Room for icon + label once the window is wide enough. */
 @media (min-width: 1120px) {
-  html[data-lt="feed"] {
+  html[data-lt] {
     --lt-navw: 250px;
   }
 }
 
-html[data-lt="feed"] {
-  body {
-    background: var(--lt-bg) !important;
-  }
+/* Page colour. On other pages in dark mode, LinkedIn's own colour stays. */
+html[data-lt="feed"] body,
+html[data-lt="page"]:not([data-lt-dark]) body {
+  background: var(--lt-bg) !important;
+}
 
+html[data-lt] {
   /* ── Top bar → left-hand nav ─────────────────────────────────────────── */
 
-  header {
+  header:has([data-testid="primary-nav"]) {
     position: fixed !important;
     top: 0;
     left: var(--lt-left);
     width: var(--lt-navw);
     height: 100vh;
     z-index: 100;
-    background: var(--lt-bg) !important;
+    background: transparent !important; /* the page colour shows through */
     box-shadow: none !important;
     border: 0 !important;
   }
 
   /* Give back the strip the top bar used to occupy. */
-  div:has(> header) {
+  div:has(> header [data-testid="primary-nav"]) {
     height: 0 !important;
     min-height: 0 !important;
   }
 
-  div:has(> div > header) {
+  div:has(> div > header [data-testid="primary-nav"]) {
     grid-template-rows: 0 minmax(0, 1fr) !important;
   }
 
@@ -180,8 +196,162 @@ html[data-lt="feed"] {
   [data-testid="primary-nav"] nav li > :is(a, button)::after {
     display: none !important;
   }
+}
 
-  /* ── Page → single centred column ────────────────────────────────────── */
+/* ── The same nav on pages still in LinkedIn's older design ──────────────
+   (Messaging, company pages, settings…). Their top bar is a different
+   piece of page, with readable class names. */
+
+html[data-lt] {
+  .global-nav {
+    position: fixed !important;
+    top: 0 !important;
+    left: var(--lt-left) !important;
+    width: var(--lt-navw) !important;
+    height: 100vh !important;
+    z-index: 100;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .global-nav__content {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 4px;
+    width: auto !important;
+    max-width: none !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 4px 8px !important;
+  }
+
+  /* Logo */
+  .global-nav__content > a:first-child {
+    width: fit-content;
+    margin: 8px 0 4px 11px !important;
+  }
+
+  .global-nav__search {
+    flex: none !important;
+    height: auto !important;
+  }
+
+  .global-nav__nav {
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  .global-nav__primary-items {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 4px;
+    height: auto !important;
+  }
+
+  .global-nav__primary-item {
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  /* "For Business" and what follows it (Advertise, Premium). */
+  .global-nav__primary-item:has([class*="app-launcher"]),
+  .global-nav__primary-item:has([class*="app-launcher"]) ~ li {
+    display: none !important;
+  }
+
+  .global-nav__primary-link {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    width: fit-content !important;
+    min-width: 0 !important;
+    height: 50px !important;
+    padding: 0 13px !important;
+    border: 0 !important;
+    border-radius: 9999px;
+    color: var(--lt-text) !important;
+  }
+
+  .global-nav__primary-link:hover {
+    background: var(--lt-hover);
+  }
+
+  .global-nav__primary-link::after {
+    display: none !important;
+  }
+
+  .global-nav__primary-link-text {
+    display: none !important;
+  }
+
+  /* The space the top bar used to take. */
+  .application-outlet {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+  }
+}
+
+/* ── Other pages: LinkedIn's layout, beside the nav ──────────────────── */
+
+html[data-lt="page"] {
+  /* Everything moves right of the nav; LinkedIn's centred page then centres
+     itself in what is left. */
+  body {
+    box-sizing: border-box;
+    padding-left: calc(var(--lt-left) + var(--lt-navw) + 24px) !important;
+  }
+
+  /* The wrappers around the page are pinned to the window's full width. */
+  :is(div:has(main#workspace), main#workspace) {
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  /* LinkedIn lays its pages out on a grid of fixed 24px columns, 1128px in
+     all. Let the columns shrink, so the page fits a narrower space. */
+  main#workspace > div {
+    width: auto !important;
+    max-width: var(--lt-pagew) !important;
+    margin-inline: auto !important;
+  }
+
+  main#workspace > div > div {
+    grid-template-columns: repeat(24, [col-start] minmax(0, 1fr) [col-end]) !important;
+  }
+
+  /* The right-hand sidebar (people also viewed, suggestions, ads, links):
+     hidden, as on the feed, with the page's main column taking its place.
+     A left-hand sidebar, as on Jobs and My Network, is navigation and stays. */
+  main section + aside,
+  .scaffold-layout__aside {
+    display: none !important;
+  }
+
+  /* Adverts in a sidebar that stays (they load in a frame). */
+  main aside div:has(> div > iframe[title="advertisement"]) {
+    display: none !important;
+  }
+
+  main :has(> section + aside) {
+    max-width: 792px !important;
+    margin-inline: auto !important;
+
+    > section {
+      grid-column: 1 / -1 !important;
+      flex: 1 1 auto !important;
+      width: 100% !important;
+      max-width: none !important;
+    }
+  }
+}
+
+/* ── Lists of posts → single centred column ──────────────────────────── */
+
+html[data-lt="feed"] {
 
   main {
     display: block !important;
@@ -275,7 +445,7 @@ html[data-lt="feed"] {
 
 /* Fonts are left as LinkedIn sets them (the system font): the themes change
    colour and layout only. */
-html[data-lt="feed"]:is([data-lt-theme="cards"], [data-lt-theme="twitter"]) {
+html[data-lt]:is([data-lt-theme="cards"], [data-lt-theme="twitter"]) {
 
   [componentkey^="container-update-list"] [role="listitem"] {
     background: var(--lt-card) !important;
@@ -308,7 +478,7 @@ html[data-lt="feed"]:is([data-lt-theme="cards"], [data-lt-theme="twitter"]) {
 }
 
 /* "Cards": posts as separate white cards on the cream page. */
-html[data-lt="feed"][data-lt-theme="cards"] {
+html[data-lt][data-lt-theme="cards"] {
   main section {
     border-inline: 0;
   }
@@ -329,7 +499,7 @@ html[data-lt="feed"][data-lt-theme="cards"] {
 
 /* ── Twitter: layout and details beyond colour ───────────────────────── */
 
-html[data-lt="feed"][data-lt-theme="twitter"] {
+html[data-lt][data-lt-theme="twitter"] {
   /* Search: grey pill, no border. */
   [data-testid="primary-nav"] [role="search"] input {
     border: 0 !important;
@@ -478,7 +648,7 @@ html[data-lt="feed"][data-lt-theme="twitter"] {
 
 /* "Sort by" row in the Digital Habits theme: a proper slim white card
    (LinkedIn paints its own page colour inside it and draws a rule across). */
-html[data-lt="feed"][data-lt-theme="cards"] [componentkey^="container-update-list"] [role="listitem"]:has(> [role="button"] hr) {
+html[data-lt][data-lt-theme="cards"] [componentkey^="container-update-list"] [role="listitem"]:has(> [role="button"] hr) {
   padding: 8px 12px !important;
 
   div {
@@ -492,7 +662,7 @@ html[data-lt="feed"][data-lt-theme="cards"] [componentkey^="container-update-lis
 
 /* Labels next to the icons, once the nav is wide enough to hold them. */
 @media (min-width: 1120px) {
-  html[data-lt="feed"] {
+  html[data-lt] {
     [data-testid="primary-nav"] {
       padding-right: 16px !important;
     }
@@ -532,6 +702,37 @@ html[data-lt="feed"][data-lt-theme="cards"] [componentkey^="container-update-lis
     }
 
     [data-testid="primary-nav"] nav li > [aria-current] span {
+      font-weight: 700 !important;
+    }
+
+    /* The same for the older design's nav. */
+    .global-nav__content {
+      padding-right: 16px !important;
+    }
+
+    .global-nav__search,
+    .global-nav__search .search-global-typeahead,
+    .global-nav__search input {
+      box-sizing: border-box !important;
+      width: 100% !important;
+      min-width: 0 !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+    }
+
+    .global-nav__primary-link {
+      gap: 20px;
+      padding-right: 24px !important;
+    }
+
+    .global-nav__primary-link-text {
+      display: inline !important;
+      font-size: 20px !important;
+      line-height: 24px !important;
+      color: inherit !important;
+    }
+
+    .global-nav__primary-link--active .global-nav__primary-link-text {
       font-weight: 700 !important;
     }
   }

@@ -1,5 +1,6 @@
 // Decides when timeline.css applies, by setting attributes on <html>:
-//   data-lt="feed"        the restyle is on (feed pages only, extension enabled)
+//   data-lt="feed"        a page that is a list of posts: one centred column
+//   data-lt="page"        any other LinkedIn page: the nav rail and page colour
 //   data-lt-theme="…"     which theme (cards, twitter)
 //   data-lt-dark          LinkedIn itself is in dark mode
 // and tags posts: data-lt-promoted / data-lt-house-ad (hidden by the CSS) and
@@ -27,9 +28,16 @@ const PROMOTED_LABELS = new Set([
   'Gesponsord', 'Sponsorisé', 'Promocionado', 'Patrocinado', 'Sponsorizzato',
 ]);
 
-function isFeedPage() {
+// Pages that are a list of posts, and get the one-column feed layout.
+const POST_LISTS = [
+  /^\/feed(\/|$)/,                       // feed, Network tab, a single post
+  /^\/notifications(\/|$)/,
+  /^\/in\/[^/]+\/recent-activity(\/|$)/, // someone's posts, comments…
+];
+
+function pageMode() {
   const path = location.pathname;
-  return path.startsWith('/feed') && !path.startsWith('/feed/update');
+  return POST_LISTS.some((re) => re.test(path)) ? 'feed' : 'page';
 }
 
 // LinkedIn's own dark mode shows as light body text. The colour themes are
@@ -99,11 +107,11 @@ function markPosts() {
 }
 
 function apply() {
-  const on = enabled && isFeedPage();
-  if (on) {
-    root.setAttribute('data-lt', 'feed');
+  if (enabled) {
+    const mode = pageMode();
+    root.setAttribute('data-lt', mode);
     syncTheme();
-    markCurrentTab();
+    if (mode === 'feed') markCurrentTab();
     markPosts();
   } else {
     root.removeAttribute('data-lt');

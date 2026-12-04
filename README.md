@@ -8,14 +8,17 @@ Made by the not-for-profit [Centre for Digital Habits](https://digitalhabits.org
 
 ## What it does
 
-On the LinkedIn feed (For you and Network), the extension:
+On every LinkedIn page, the extension moves LinkedIn's menu into a slim rail on the left and gives the page the theme's colour.
 
-- shows the posts in a single column in the middle of the page
-- moves LinkedIn's menu into a slim rail on the left
-- hides the left and right sidebars
-- hides promoted posts and LinkedIn's own adverts
+Pages that are lists of posts (the feed's For you and Network tabs, a single post, Notifications, and someone's activity) also:
 
-It changes only how the feed looks. Profiles, messaging, jobs and other pages are left alone. LinkedIn's own fonts are kept.
+- show the posts in a single column in the middle of the page
+- hide the left and right sidebars
+- hide promoted posts and LinkedIn's own adverts
+
+Other pages (profiles, Jobs, My Network, search, Messaging, company pages) keep LinkedIn's own layout beside the rail. Their right-hand sidebar, with suggestions and adverts, is hidden; a left-hand sidebar used for navigation, as on Jobs and My Network, stays.
+
+LinkedIn's own fonts are kept.
 
 ## Themes
 
@@ -54,7 +57,7 @@ The version comes from `manifest.json`.
 
 ## How it works
 
-- `content.js` runs on linkedin.com. On feed pages it sets attributes on `<html>` (`data-lt`, `data-lt-theme`) and marks ads, so that the stylesheet can apply.
+- `content.js` runs on linkedin.com. It sets attributes on `<html>`: `data-lt="feed"` on lists of posts, `data-lt="page"` elsewhere, and `data-lt-theme` for the theme. It also marks ads, so that the stylesheet can hide them.
 - `timeline.css` holds the layout and the themes. LinkedIn's class names are generated and change between releases, so the selectors use roles, test ids and page structure instead.
 - `popup.html`, `popup.css` and `popup.js` make up the toolbar popup. Settings are kept in the extension's local storage.
 - `background.js` shows an "off" badge on the icon while the extension is switched off.
