@@ -69,7 +69,7 @@ Works in Safari on the Mac. After you open the app once, turn on Digital Habits 
 ## Links
 
 - Website / support: https://github.com/digitalhabits/dh-linkedin (no page on digitalhabits.org for now)
-- Support email: the Centre's usual support address
+- Support email: team@digitalhabits.org
 - Privacy policy: https://digitalhabits.org/privacy-policy#tools: **needs an entry for this extension first** (see the checklist)
 
 ## Chrome Web Store: privacy tab
@@ -102,7 +102,7 @@ Works in Safari on the Mac. After you open the app once, turn on Digital Habits 
 ## Firefox Add-ons
 
 - Summary: as above. Description: as above.
-- Licence: the repository has none yet. Pick one before submitting: **All Rights Reserved** keeps things as they are now. **MIT** or **MPL 2.0** match an open repository better. Add the same LICENSE file to the repository.
+- Licence: **All Rights Reserved** (no explicit licence for now; the repository has no LICENSE file).
 - Data collection: the manifest already says `"data_collection_permissions": { "required": ["none"] }`.
 - Source code: not needed. The package is not minified or built.
 - Notes to reviewer: the same as for Edge.

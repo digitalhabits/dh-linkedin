@@ -23,13 +23,13 @@ picture with real people in it: their names, photos and posts are not ours to pu
 
 ## Before any store
 
-- [ ] **Privacy policy entry.** Add Digital Habits for LinkedIn to the list of tools
+- [x] **Privacy policy entry.** Done: live at https://digitalhabits.org/privacy-policy#tools. Add Digital Habits for LinkedIn to the list of tools
   on digitalhabits.org/privacy-policy (in `digital-habits-next`, the "Our Digital
   Focus Tools" section): a browser extension and Mac app that restyles
   linkedin.com, collects nothing, sends nothing (not even the daily ping), and
   keeps its two settings in the browser. Every store asks for this URL.
-- [ ] **Licence.** Decide on one (Firefox asks), and add a LICENSE file.
-- [ ] **Push** the repository, so the GitHub link in the description shows the current code.
+- [x] **Licence.** None for now: choose "All Rights Reserved" when Firefox asks.
+- [x] **Push** the repository, so the GitHub link in the description shows the current code.
 - [ ] Build the packages: `./scripts/build.sh` →
   `dist/dh-linkedin-v0.7.0.zip` (Chrome and Firefox) and the Edge zip next to it.
 
@@ -62,7 +62,7 @@ https://addons.mozilla.org/developers/: the Centre's AMO account.
 1. Submit a new add-on → "On this site" → upload `dist/dh-linkedin-v0.7.0.zip`.
    The id `dh-linkedin@digitalhabits.org` comes from the manifest.
 2. Source code: "No" (nothing is built or minified).
-3. Listing: name, summary, description, categories, the licence, support and privacy URLs.
+3. Listing: name, summary, description, categories, licence "All Rights Reserved", support email team@digitalhabits.org, and the privacy URL.
 4. Screenshots and the reviewer notes; submit.
 
 ## Mac App Store
