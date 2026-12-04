@@ -23,14 +23,12 @@ picture with real people in it: their names, photos and posts are not ours to pu
 
 ## Before any store
 
-- [x] **Privacy policy entry.** Done: live at https://digitalhabits.org/privacy-policy#tools. Add Digital Habits for LinkedIn to the list of tools
-  on digitalhabits.org/privacy-policy (in `digital-habits-next`, the "Our Digital
-  Focus Tools" section): a browser extension and Mac app that restyles
-  linkedin.com, collects nothing, sends nothing (not even the daily ping), and
-  keeps its two settings in the browser. Every store asks for this URL.
+- [x] **Privacy policy entry.** Live at https://digitalhabits.org/privacy-policy#tools
+  (from `digital-habits-next`, the "Our Digital Focus Tools" section). Every store asks for this URL.
 - [x] **Licence.** None for now: choose "All Rights Reserved" when Firefox asks.
+- [x] **Support email:** team@digitalhabits.org.
 - [x] **Push** the repository, so the GitHub link in the description shows the current code.
-- [ ] Build the packages: `./scripts/build.sh` →
+- [x] Build the packages: `./scripts/build.sh` →
   `dist/dh-linkedin-v0.7.0.zip` (Chrome and Firefox) and the Edge zip next to it.
 
 ## Chrome Web Store
