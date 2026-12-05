@@ -57,6 +57,7 @@ html[data-lt][data-lt-theme="cards"] {
   --lt-post: #0f1419;                     /* post text: near-black, for reading */
   --lt-hover: rgba(27, 61, 74, 0.08);
   --lt-accent: #005d53;                   /* brand green */
+  --lt-badge: #1b3d4a;                    /* unread counts: ink navy */
 }
 
 /* ── Twitter palette (today's light mode) ─────────────────────────────── */
@@ -72,6 +73,7 @@ html[data-lt][data-lt-theme="twitter"] {
   --lt-dim: #536471;
   --lt-hover: rgba(15, 20, 25, 0.1);
   --lt-accent: #1d9bf0;                   /* Twitter blue */
+  --lt-badge: #1f4e79;                    /* unread counts: calm dark blue */
 }
 
 /* Room for icon + label once the window is wide enough. */
@@ -210,6 +212,13 @@ html[data-lt] {
   [data-testid="primary-nav"] nav li > :is(a, button)::after {
     display: none !important;
   }
+
+  /* Unread counts: the theme's own colour, not alarm red. The count sits
+     next to the icon, inside the same span. */
+  [data-testid="primary-nav"] nav li > :is(a, button) span:has(> svg) > span {
+    background: var(--lt-badge, #536471) !important;
+    color: #fff !important;
+  }
 }
 
 /* ── The same nav on pages still in LinkedIn's older design ──────────────
@@ -304,6 +313,12 @@ html[data-lt] {
 
   .global-nav__primary-link-text {
     display: none !important;
+  }
+
+  /* Unread counts, as above. */
+  .global-nav .notification-badge {
+    background: var(--lt-badge, #536471) !important;
+    color: #fff !important;
   }
 
   /* The space the top bar used to take. */
