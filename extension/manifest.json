@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Digital Habits: Better LinkedIn",
   "version": "0.7.1",
-  "description": "A calmer, more readable LinkedIn: one-column feed, slim side menu, no sidebars. Not affiliated with LinkedIn.",
+  "description": "A calmer, more readable LinkedIn. Makes it more like old-school Twitter. Not affiliated with LinkedIn.",
   "permissions": ["storage"],
   "icons": {
     "16": "icons/icon-16.png",

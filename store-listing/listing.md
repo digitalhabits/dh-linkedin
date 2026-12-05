@@ -10,9 +10,9 @@ are given where a store has a limit.
 ## Summary
 
 Chrome Web Store (132 at most), Edge "short description", Firefox "summary" (250 at most).
-It is the manifest's description, so the stores show the same line. Safari allows only 112 characters here (109 used):
+It is the manifest's description, so the stores show the same line. Safari allows only 112 characters here (102 used):
 
-> A calmer, more readable LinkedIn: one-column feed, slim side menu, no sidebars. Not affiliated with LinkedIn.
+> A calmer, more readable LinkedIn. Makes it more like old-school Twitter. Not affiliated with LinkedIn.
 
 ## Description
 
