@@ -192,7 +192,7 @@ const PROMOS = [
         colour: CREAM,
         body: `<div style="position:absolute; inset:0; display:flex; align-items:center; gap:22px; padding:0 36px">
           <img src="${ICON}" style="width:104px; border-radius:22px; box-shadow:0 8px 24px rgba(0,0,0,0.25)">
-          <div>${name(36)}<p style="margin-top:12px; font-size:16px; opacity:0.85">Like old-school Twitter</p></div></div>`,
+          <div>${name(36)}<p style="margin-top:12px; font-size:16px; opacity:0.85">Makes it more readable,<br>like old-school Twitter</p></div></div>`,
       }),
   },
   {
