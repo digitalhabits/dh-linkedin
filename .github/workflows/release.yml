@@ -124,6 +124,14 @@ jobs:
           FIREFOX_JWT_SECRET: ${{ secrets.FIREFOX_JWT_SECRET }}
         run: |
           set -euo pipefail
+          # Accept the private key however it was pasted: straight from the
+          # JSON key file it has "\n" for each line break and may keep its
+          # quote marks. Turn it back into a PEM block.
+          KEY="${CHROME_SERVICE_ACCOUNT_PRIVATE_KEY//\\n/$'\n'}"
+          KEY="${KEY#\"}"
+          KEY="${KEY%,}"
+          KEY="${KEY%\"}"
+          export CHROME_SERVICE_ACCOUNT_PRIVATE_KEY="$KEY"
           MAIN="dist/dh-linkedin-v${VERSION}.zip"
           ARGS=()
           missing=()
