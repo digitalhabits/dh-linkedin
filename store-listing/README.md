@@ -80,12 +80,16 @@ App Store Connect: team JD647S9RT6.
 
 ### The name
 
+From 0.7.1 the extension is called "Digital Habits: Better LinkedIn" (31 characters). The
+Mac App Store allows 30 for the app's name, so the name in App Store Connect has to be
+shorter there; the name inside the app can stay as it is. 0.7.0 went out as
+"Digital Habits for LinkedIn".
+
 Apple's guideline 5.2.1 does not allow another company's trademark in an app's name in
-a way that suggests it comes from them. "… for LinkedIn" says what the app works with, which
-Apple usually accepts, and the app and listing say it is not affiliated. If Apple still
-objects, reply that it is a Safari extension that only restyles linkedin.com. If that fails,
-rename it (e.g. "Digital Habits: Calm Feed") and keep "for LinkedIn" in the subtitle
-and description. The Chrome, Edge and Firefox stores allow "for <site>" names.
+a way that suggests it comes from them. "Better LinkedIn" leans on the trademark more than
+"for LinkedIn" did, so Apple (and less likely Google or Microsoft) may object. The app and
+listing say it is not affiliated. If a store refuses the name, use "Digital Habits for LinkedIn"
+there again.
 
 ## After each update
 

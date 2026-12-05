@@ -5,25 +5,25 @@ are given where a store has a limit.
 
 ## Name
 
-**Digital Habits for LinkedIn** (27 characters; the Mac App Store allows 30)
+**Digital Habits: Better LinkedIn** (31 characters). Chrome, Edge and Firefox take it as it is. **The Mac App Store allows only 30**, so it needs a shorter name there (see the Mac App Store section).
 
 ## Summary
 
 Chrome Web Store (132 at most), Edge "short description", Firefox "summary" (250 at most).
-It is the manifest's description, so the stores show the same line. Safari allows only 112 characters here (110 used):
+It is the manifest's description, so the stores show the same line. Safari allows only 112 characters here (109 used):
 
-> A calmer, simpler LinkedIn: one-column feed, slim side menu, no sidebars or ads. Not affiliated with LinkedIn.
+> A calmer, more readable LinkedIn: one-column feed, slim side menu, no sidebars. Not affiliated with LinkedIn.
 
 ## Description
 
 For Chrome, Edge, Firefox and the Mac App Store. Plain text: no store shows Markdown.
 
 ```
-Digital Habits for LinkedIn makes LinkedIn calmer and simpler to read.
+Digital Habits: Better LinkedIn makes LinkedIn calmer and easier to read.
 
 • Your feed in one column, in the middle of the page
 • A slim side menu in place of the bar at the top
-• No sidebars, no ads, no promoted posts
+• No sidebars pulling your eye away from what you are reading
 • The same calm frame on every other LinkedIn page: Jobs, Messaging, profiles and search
 
 Pick one of two looks in the extension's menu:
@@ -42,7 +42,7 @@ Not affiliated with or endorsed by LinkedIn. LinkedIn is a trademark of LinkedIn
 For Safari, add as the first paragraph:
 
 ```
-Works in Safari on the Mac. After you open the app once, turn on Digital Habits for LinkedIn in Safari's settings, under Extensions, and allow it on linkedin.com.
+Works in Safari on the Mac. After you open the app once, turn on Digital Habits: Better LinkedIn in Safari's settings, under Extensions, and allow it on linkedin.com.
 ```
 
 ## Mac App Store only
@@ -50,8 +50,8 @@ Works in Safari on the Mac. After you open the app once, turn on Digital Habits 
 | Field | Text | Limit |
 |---|---|---|
 | Subtitle | A calmer, simpler LinkedIn | 26 / 30 |
-| Promotional text | Your LinkedIn feed in one column, a slim side menu, and no sidebars or ads. Pick a cream Digital Habits look or a light, Twitter-like one. | 138 / 170 |
-| Keywords | feed,focus,distraction,calm,minimal,clean,social media,ads,sidebar,theme,productivity,attention | 95 / 100 |
+| Promotional text | Your LinkedIn feed in one column, easy to read, with a slim side menu and no sidebars. Pick a cream Digital Habits look or a light, Twitter-like one. | 149 / 170 |
+| Keywords | feed,focus,distraction,calm,minimal,clean,social media,reading,sidebar,theme,productivity,attention | 99 / 100 |
 | Category | Productivity (secondary: Utilities) | |
 | Age rating | 4+: answer "None" to every question | |
 | Price | Free | |
@@ -115,4 +115,4 @@ Export compliance: the app uses no encryption. `ITSAppUsesNonExemptEncryption = 
 
 Review notes:
 
-> This is a Safari web extension packaged in a Mac app. To test: open the app, then in Safari → Settings → Extensions turn on "Digital Habits for LinkedIn" and allow it on linkedin.com. Sign in to LinkedIn and open https://www.linkedin.com/feed/. The extension only changes how linkedin.com looks; it collects no personal data, and sends only an anonymous daily count that can be turned off. It is not affiliated with LinkedIn; the name says what it works with, as "for LinkedIn".
+> This is a Safari web extension packaged in a Mac app. To test: open the app, then in Safari → Settings → Extensions turn on "Digital Habits: Better LinkedIn" and allow it on linkedin.com. Sign in to LinkedIn and open https://www.linkedin.com/feed/. The extension only changes how linkedin.com looks; it collects no personal data, and sends only an anonymous daily count that can be turned off. It is not affiliated with LinkedIn; the name says which site it works on.

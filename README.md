@@ -1,4 +1,4 @@
-# Digital Habits for LinkedIn
+# Digital Habits: Better LinkedIn
 
 A browser extension for Chrome, Edge, Firefox and Safari on the Mac that makes LinkedIn calmer and simpler: a feed in one column, a slim menu on the left, and no sidebars or ads.
 
@@ -14,9 +14,8 @@ Pages that are lists of posts (the feed's For you and Network tabs, a single pos
 
 - show the posts in a single column in the middle of the page
 - hide the left and right sidebars
-- hide promoted posts and LinkedIn's own adverts
 
-Other pages (profiles, Jobs, My Network, search, Messaging, company pages) keep LinkedIn's own layout beside the rail. Their right-hand sidebar, with suggestions and adverts, is hidden; a left-hand sidebar used for navigation, as on Jobs and My Network, stays.
+Other pages (profiles, Jobs, My Network, search, Messaging, company pages) keep LinkedIn's own layout beside the rail. Their right-hand sidebar is hidden; a left-hand sidebar used for navigation, as on Jobs and My Network, stays.
 
 LinkedIn's own fonts are kept.
 

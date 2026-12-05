@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Digital Habits for LinkedIn",
+  "name": "Digital Habits: Better LinkedIn",
   "version": "0.7.1",
-  "description": "A calmer, simpler LinkedIn: one-column feed, slim side menu, no sidebars or ads. Not affiliated with LinkedIn.",
+  "description": "A calmer, more readable LinkedIn: one-column feed, slim side menu, no sidebars. Not affiliated with LinkedIn.",
   "permissions": ["storage"],
   "icons": {
     "16": "icons/icon-16.png",
@@ -11,7 +11,7 @@
     "128": "icons/icon-128.png"
   },
   "action": {
-    "default_title": "Digital Habits for LinkedIn",
+    "default_title": "Digital Habits: Better LinkedIn",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon-16.png",

@@ -155,7 +155,7 @@ const heading = (title, line) => `
 async function slideCalmer(browser) {
   const popup = await popupPicture(browser, "cards");
   return page({
-    body: `${heading("A calmer LinkedIn", "Your feed in one column and a slim menu. No sidebars, no ads.")}
+    body: `${heading("A calmer LinkedIn", "Your feed in one column and a slim menu. Nothing beside it, easy to read.")}
       ${browserWindow({ x: 130, y: 220, width: 1180, height: 760, site: fileUri(path.join(SRC, "feed-cards.png")), pageColour: CREAM, popup })}`,
   });
 }
@@ -177,7 +177,7 @@ const SLIDES = [
 // Promotional pictures
 // ---------------------------------------------------------------------------
 
-const name = (size) => `<h2 style="font-size:${size}px; line-height:1.05">Digital Habits<br><span style="font-family:-apple-system, sans-serif; font-size:${size * 0.52}px; opacity:0.75">for LinkedIn</span></h2>`;
+const name = (size) => `<h2 style="font-size:${size}px; line-height:1.05">Digital Habits<br><span style="font-family:-apple-system, sans-serif; font-size:${size * 0.52}px; opacity:0.75">Better LinkedIn</span></h2>`;
 
 const PROMOS = [
   {
@@ -208,7 +208,7 @@ const PROMOS = [
         body: `<div style="position:absolute; left:80px; top:0; bottom:0; width:480px; display:flex; flex-direction:column; justify-content:center; gap:22px">
             <img src="${ICON}" style="width:96px; border-radius:20px; box-shadow:0 8px 24px rgba(0,0,0,0.25)">
             ${name(54)}
-            <p style="font-size:22px; line-height:1.4; opacity:0.85">Your feed in one column and a slim menu.<br>No sidebars, no ads.</p></div>
+            <p style="font-size:22px; line-height:1.4; opacity:0.85">Your feed in one column and a slim menu.<br>Nothing beside it, easy to read.</p></div>
           ${browserWindow({ x: 620, y: 70, width: 900, height: 560, viewport: 1100, site: fileUri(path.join(SRC, "feed-cards.png")), pageColour: CREAM })}`,
       }),
   },
