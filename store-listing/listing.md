@@ -49,7 +49,7 @@ Works in Safari on the Mac. After you open the app once, turn on Digital Habits:
 
 | Field | Text | Limit |
 |---|---|---|
-| Subtitle | A calmer, simpler LinkedIn | 26 / 30 |
+| Subtitle | Simpler and easier to read | 26 / 30 |
 | Promotional text | Your LinkedIn feed in one column, easy to read, with a slim side menu and no sidebars. Pick a cream Digital Habits look or a light, Twitter-like one. | 149 / 170 |
 | Keywords | feed,focus,distraction,calm,minimal,clean,social media,reading,sidebar,theme,productivity,attention | 99 / 100 |
 | Category | Productivity (secondary: Utilities) | |
