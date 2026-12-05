@@ -7,3 +7,4 @@ xcuserdata/
 *.xcuserstate
 DerivedData/
 build/
+tools/publish/node_modules/

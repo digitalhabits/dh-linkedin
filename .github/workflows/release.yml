@@ -1,0 +1,217 @@
+name: Submit to add-on stores (Chrome, Firefox, Edge)
+
+# Manual only (Actions tab → this workflow → Run workflow). Builds the version
+# in extension/manifest.json and submits it to the stores ticked below.
+# Raise the version in the manifest first. The Mac app goes through Xcode, not
+# here.
+#
+# Only the package is submitted. The name and summary come from the manifest,
+# so they update with it; the long description, the promo tiles and the
+# screenshots do not, and are changed in each store's dashboard
+# (store-listing/listing.md has the texts).
+on:
+  workflow_dispatch:
+    inputs:
+      submit_chrome:
+        description: Submit to the Chrome Web Store
+        type: boolean
+        default: true
+      submit_firefox:
+        description: Submit to Firefox Add-ons
+        type: boolean
+        default: true
+      submit_edge:
+        description: Submit to Microsoft Edge Add-ons
+        type: boolean
+        default: true
+      release_notes:
+        description: What's new, shown on the Firefox listing (optional)
+        type: string
+        default: ''
+
+# Default for every job: read-only.
+permissions:
+  contents: read
+
+# Two jobs, as in Phone-Free 2FA, so no third-party code runs next to the
+# store keys without someone approving it:
+#
+#   build    builds the zips with scripts/build.sh. No store keys.
+#   publish  submits those exact zips. Runs in the "store-release"
+#            environment, which holds the store keys and asks a reviewer to
+#            approve each run (Settings → Environments). The publisher is
+#            installed from a committed lockfile with install scripts off.
+#
+# Actions are pinned to full commit SHAs; Dependabot proposes updates.
+
+# The store ids are public (they are in each store's address), so they are
+# set here; only the account keys are secrets.
+env:
+  CHROME_EXTENSION_ID: agdgillnjpajlpmlkpkejjjigoppckpj
+  FIREFOX_EXTENSION_ID: dh-linkedin@digitalhabits.org
+  EDGE_PRODUCT_ID: 6d0d99c1-680c-4a71-b1bb-07954e8e3702
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.build.outputs.version }}
+      sha256: ${{ steps.build.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+
+      - name: Build the zips
+        id: build
+        run: |
+          set -euo pipefail
+          VERSION=$(jq -r .version extension/manifest.json)
+          ./scripts/build.sh
+          (cd dist && sha256sum "dh-linkedin-v${VERSION}.zip" "dh-linkedin-edge-v${VERSION}.zip" | tee SHA256SUMS)
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "sha256=$(base64 -w0 dist/SHA256SUMS)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: store-zips
+          path: |
+            dist/dh-linkedin-v${{ steps.build.outputs.version }}.zip
+            dist/dh-linkedin-edge-v${{ steps.build.outputs.version }}.zip
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: store-release
+    env:
+      VERSION: ${{ needs.build.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+
+      # Submit exactly what the build job made, not a rebuild.
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: store-zips
+          path: dist
+
+      - name: Check the zips
+        env:
+          SHA256: ${{ needs.build.outputs.sha256 }}
+        run: |
+          set -euo pipefail
+          cd dist && echo "$SHA256" | base64 -d | sha256sum --check --strict
+
+      # Exact versions from the committed lockfile, integrity-checked, and no
+      # package may run code at install time. No store keys in this step.
+      - name: Install the store publisher
+        working-directory: tools/publish
+        run: npm ci --ignore-scripts
+
+      - name: Submit to stores
+        env:
+          SUBMIT_CHROME: ${{ inputs.submit_chrome }}
+          SUBMIT_FIREFOX: ${{ inputs.submit_firefox }}
+          SUBMIT_EDGE: ${{ inputs.submit_edge }}
+          # Chrome Web Store API v2, with a Google Cloud service account.
+          CHROME_API_VERSION: v2
+          CHROME_PUBLISHER_ID: ${{ secrets.CHROME_PUBLISHER_ID }}
+          CHROME_SERVICE_ACCOUNT_CLIENT_EMAIL: ${{ secrets.CHROME_SERVICE_ACCOUNT_CLIENT_EMAIL }}
+          CHROME_SERVICE_ACCOUNT_PRIVATE_KEY: ${{ secrets.CHROME_SERVICE_ACCOUNT_PRIVATE_KEY }}
+          FIREFOX_JWT_ISSUER: ${{ secrets.FIREFOX_JWT_ISSUER }}
+          FIREFOX_JWT_SECRET: ${{ secrets.FIREFOX_JWT_SECRET }}
+          EDGE_CLIENT_ID: ${{ secrets.EDGE_CLIENT_ID }}
+          EDGE_API_KEY: ${{ secrets.EDGE_API_KEY }}
+        run: |
+          set -euo pipefail
+          MAIN="dist/dh-linkedin-v${VERSION}.zip"
+          EDGE="dist/dh-linkedin-edge-v${VERSION}.zip"
+          ARGS=()
+          missing=()
+
+          # A store that already has this version (say, on a re-run after
+          # another store failed) is skipped rather than failing the run.
+          if [ "$SUBMIT_CHROME" = true ]; then
+            if [ -z "${CHROME_SERVICE_ACCOUNT_PRIVATE_KEY}" ] || [ -z "${CHROME_PUBLISHER_ID}" ]; then
+              missing+=(Chrome)
+            elif [ "$(node tools/store-has-version.mjs chrome "$VERSION")" = yes ]; then
+              echo "Chrome Web Store already has ${VERSION}: skipping."
+            else
+              ARGS+=(--chrome-zip "$MAIN")
+            fi
+          fi
+          if [ "$SUBMIT_FIREFOX" = true ]; then
+            if [ -z "${FIREFOX_JWT_SECRET}" ]; then
+              missing+=(Firefox)
+            elif [ "$(node tools/store-has-version.mjs firefox "$VERSION")" = yes ]; then
+              echo "Firefox Add-ons already has ${VERSION}: skipping."
+            else
+              ARGS+=(--firefox-zip "$MAIN")
+            fi
+          fi
+          # Edge has no "which versions do you have" call, and refuses a new
+          # package while one is in review: untick Edge in that case.
+          if [ "$SUBMIT_EDGE" = true ]; then
+            if [ -z "${EDGE_API_KEY}" ]; then
+              missing+=(Edge)
+            else
+              ARGS+=(--edge-zip "$EDGE")
+            fi
+          fi
+
+          if [ ${#missing[@]} -gt 0 ]; then
+            echo "::error::Store keys missing for: ${missing[*]}. See store-listing/README.md."
+            exit 1
+          fi
+          if [ ${#ARGS[@]} -eq 0 ]; then
+            echo "Nothing to submit."
+            exit 0
+          fi
+          tools/publish/node_modules/.bin/publish-extension "${ARGS[@]}"
+
+      # The publisher can't set Firefox's "what's new"; this does, from the
+      # release_notes input. Non-fatal: the submission itself has gone through.
+      - name: Set Firefox release notes
+        if: inputs.submit_firefox && inputs.release_notes != ''
+        continue-on-error: true
+        env:
+          NOTES: ${{ inputs.release_notes }}
+          FIREFOX_JWT_ISSUER: ${{ secrets.FIREFOX_JWT_ISSUER }}
+          FIREFOX_JWT_SECRET: ${{ secrets.FIREFOX_JWT_SECRET }}
+        run: |
+          node <<'EOF'
+          const crypto = require('node:crypto');
+          const b64 = (s) => Buffer.from(s).toString('base64url');
+          const iat = Math.floor(Date.now() / 1000);
+          const payload = { iss: process.env.FIREFOX_JWT_ISSUER, jti: crypto.randomUUID(), iat, exp: iat + 300 };
+          const unsigned = `${b64(JSON.stringify({ alg: 'HS256', typ: 'JWT' }))}.${b64(JSON.stringify(payload))}`;
+          const signature = crypto.createHmac('sha256', process.env.FIREFOX_JWT_SECRET).update(unsigned).digest('base64url');
+          const headers = { Authorization: `JWT ${unsigned}.${signature}`, 'Content-Type': 'application/json' };
+          const base = `https://addons.mozilla.org/api/v5/addons/addon/${encodeURIComponent(process.env.FIREFOX_EXTENSION_ID)}`;
+
+          const main = async () => {
+            const list = await fetch(`${base}/versions/?filter=all_with_unlisted`, { headers });
+            if (!list.ok) throw new Error(`Listing versions failed: ${list.status} ${await list.text()}`);
+            const { results } = await list.json();
+            const version = results.find((v) => v.version === process.env.VERSION);
+            if (!version) throw new Error(`Version ${process.env.VERSION} not found on AMO`);
+            const patch = await fetch(`${base}/versions/${version.id}/`, {
+              method: 'PATCH',
+              headers,
+              body: JSON.stringify({ release_notes: { 'en-US': process.env.NOTES } }),
+            });
+            if (!patch.ok) throw new Error(`Updating release notes failed: ${patch.status} ${await patch.text()}`);
+            console.log(`Release notes set for Firefox version ${process.env.VERSION}.`);
+          };
+          main().catch((err) => { console.error(err); process.exit(1); });
+          EOF
