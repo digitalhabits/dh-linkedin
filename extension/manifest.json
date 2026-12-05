@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Digital Habits: Calm LinkedIn",
-  "version": "0.7.1",
+  "version": "0.7.2",
   "description": "A calmer, more readable LinkedIn. Makes it more like old-school Twitter. Not affiliated with LinkedIn.",
   "permissions": ["storage"],
   "icons": {
