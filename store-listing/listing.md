@@ -5,7 +5,7 @@ are given where a store has a limit.
 
 ## Name
 
-**Digital Habits: Better LinkedIn** (31 characters). Chrome, Edge and Firefox take it as it is. **The Mac App Store allows only 30**, so it needs a shorter name there (see the Mac App Store section).
+**Digital Habits: Calm LinkedIn** (29 characters; the Mac App Store allows 30). Until 0.7.0 it was "Digital Habits for LinkedIn".
 
 ## Summary
 
@@ -19,7 +19,7 @@ It is the manifest's description, so the stores show the same line. Safari allow
 For Chrome, Edge, Firefox and the Mac App Store. Plain text: no store shows Markdown.
 
 ```
-Digital Habits: Better LinkedIn makes LinkedIn calmer and easier to read.
+Digital Habits: Calm LinkedIn makes LinkedIn quieter and easier to read.
 
 • Your feed in one column, in the middle of the page
 • A slim side menu in place of the bar at the top
@@ -42,7 +42,7 @@ Not affiliated with or endorsed by LinkedIn. LinkedIn is a trademark of LinkedIn
 For Safari, add as the first paragraph:
 
 ```
-Works in Safari on the Mac. After you open the app once, turn on Digital Habits: Better LinkedIn in Safari's settings, under Extensions, and allow it on linkedin.com.
+Works in Safari on the Mac. After you open the app once, turn on Digital Habits: Calm LinkedIn in Safari's settings, under Extensions, and allow it on linkedin.com.
 ```
 
 ## Mac App Store only
@@ -115,4 +115,4 @@ Export compliance: the app uses no encryption. `ITSAppUsesNonExemptEncryption = 
 
 Review notes:
 
-> This is a Safari web extension packaged in a Mac app. To test: open the app, then in Safari → Settings → Extensions turn on "Digital Habits: Better LinkedIn" and allow it on linkedin.com. Sign in to LinkedIn and open https://www.linkedin.com/feed/. The extension only changes how linkedin.com looks; it collects no personal data, and sends only an anonymous daily count that can be turned off. It is not affiliated with LinkedIn; the name says which site it works on.
+> This is a Safari web extension packaged in a Mac app. To test: open the app, then in Safari → Settings → Extensions turn on "Digital Habits: Calm LinkedIn" and allow it on linkedin.com. Sign in to LinkedIn and open https://www.linkedin.com/feed/. The extension only changes how linkedin.com looks; it collects no personal data, and sends only an anonymous daily count that can be turned off. It is not affiliated with LinkedIn; the name says which site it works on.

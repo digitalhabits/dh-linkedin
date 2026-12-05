@@ -1,4 +1,4 @@
-# Digital Habits: Better LinkedIn
+# Digital Habits: Calm LinkedIn
 
 A browser extension for Chrome, Edge, Firefox and Safari on the Mac that makes LinkedIn calmer and simpler: a feed in one column, a slim menu on the left, and no sidebars or ads.
 

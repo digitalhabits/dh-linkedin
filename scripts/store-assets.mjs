@@ -177,7 +177,7 @@ const SLIDES = [
 // Promotional pictures
 // ---------------------------------------------------------------------------
 
-const name = (size) => `<h2 style="font-size:${size}px; line-height:1.05">Digital Habits<br><span style="font-family:-apple-system, sans-serif; font-size:${size * 0.52}px; opacity:0.75">Better LinkedIn</span></h2>`;
+const name = (size) => `<h2 style="font-size:${size}px; line-height:1.05">Digital Habits<br><span style="font-family:-apple-system, sans-serif; font-size:${size * 0.52}px; opacity:0.75">Calm LinkedIn</span></h2>`;
 
 const PROMOS = [
   {
@@ -192,7 +192,7 @@ const PROMOS = [
         colour: CREAM,
         body: `<div style="position:absolute; inset:0; display:flex; align-items:center; gap:22px; padding:0 36px">
           <img src="${ICON}" style="width:104px; border-radius:22px; box-shadow:0 8px 24px rgba(0,0,0,0.25)">
-          <div>${name(36)}<p style="margin-top:12px; font-size:16px; opacity:0.85">A calmer, simpler LinkedIn</p></div></div>`,
+          <div>${name(36)}<p style="margin-top:12px; font-size:16px; opacity:0.85">Like old-school Twitter</p></div></div>`,
       }),
   },
   {
