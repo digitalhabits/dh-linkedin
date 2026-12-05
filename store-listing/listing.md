@@ -21,14 +21,14 @@ For Chrome, Edge, Firefox and the Mac App Store. Plain text: no store shows Mark
 ```
 Digital Habits: Calm LinkedIn makes LinkedIn quieter and easier to read.
 
-• Your feed in one column, in the middle of the page
-• A slim side menu in place of the bar at the top
-• No sidebars pulling your eye away from what you are reading
+• No news, trends or suggestions: just your feed
+• The menu moves to the left, like Twitter, in place of the busy bar at the top
+• Unread counts in a calm colour instead of alarm red
 • The same calm frame on every other LinkedIn page: Jobs, Messaging, profiles and search
 
 Pick one of two looks in the extension's menu:
 • Digital Habits: a cream page with posts as white cards
-• Twitter: white, with thin lines between posts
+• Twitter: makes LinkedIn actually look like Twitter, white with thin lines between posts
 
 You can switch it off at any time from the same menu, and LinkedIn looks as it always does.
 
@@ -50,7 +50,7 @@ Works in Safari on the Mac. After you open the app once, turn on Digital Habits:
 | Field | Text | Limit |
 |---|---|---|
 | Subtitle | Simpler and easier to read | 26 / 30 |
-| Promotional text | Your LinkedIn feed in one column, easy to read, with a slim side menu and no sidebars. Pick a cream Digital Habits look or a light, Twitter-like one. | 149 / 170 |
+| Promotional text | No news, trends or suggestions: just your feed, with the menu on the left like Twitter. Pick a calm Digital Habits look or make it look like Twitter. | 149 / 170 |
 | Keywords | feed,focus,distraction,calm,minimal,clean,social media,reading,sidebar,theme,productivity,attention | 99 / 100 |
 | Category | Productivity (secondary: Utilities) | |
 | Age rating | 4+: answer "None" to every question | |
@@ -76,7 +76,7 @@ Works in Safari on the Mac. After you open the app once, turn on Digital Habits:
 
 **Single purpose**
 
-> Restyles linkedin.com into a calmer layout: the feed in one column, a slim side menu, and no sidebars or ads.
+> Restyles linkedin.com into a calmer layout: the menu moves to the left, and the news, trends and suggestions beside the feed are removed.
 
 **Permission justifications**
 
@@ -97,7 +97,7 @@ Works in Safari on the Mac. After you open the app once, turn on Digital Habits:
 - Privacy policy URL: as above (Edge asks for one only if the answer is yes, but give it anyway).
 - Store logo: `promo/logo-300x300.png`. Small promo tile (optional): `promo/small-tile-440x280.png`.
 - Notes for certification:
-  > Restyles linkedin.com only. Sign in to any LinkedIn account and open https://www.linkedin.com/feed/ to see the one-column feed; click the toolbar button to switch between the two looks or turn it off. No personal data is collected. Once a day it sends an anonymous count (a random id that changes every month) to plan.digitalhabits.org, which can be turned off in the menu.
+  > Restyles linkedin.com only. Sign in to any LinkedIn account and open https://www.linkedin.com/feed/ to see the calmer feed, with the menu on the left; click the toolbar button to switch between the two looks or turn it off. No personal data is collected. Once a day it sends an anonymous count (a random id that changes every month) to plan.digitalhabits.org, which can be turned off in the menu.
 
 ## Firefox Add-ons
 

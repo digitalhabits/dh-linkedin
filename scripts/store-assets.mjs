@@ -74,6 +74,7 @@ function fakeExtensionApi(store) {
   const local = { ...store };
   const read = (keys) => Object.fromEntries([].concat(keys).filter((k) => k in local).map((k) => [k, local[k]]));
   window.chrome = {
+    runtime: { getURL: (p) => "chrome-extension://store-assets/" + p },
     storage: {
       local: {
         get: (keys) => Promise.resolve(read(keys)),
@@ -155,7 +156,7 @@ const heading = (title, line) => `
 async function slideCalmer(browser) {
   const popup = await popupPicture(browser, "cards");
   return page({
-    body: `${heading("A calmer LinkedIn", "Your feed in one column and a slim menu. Nothing beside it, easy to read.")}
+    body: `${heading("A calmer LinkedIn", "No news, trends or suggestions. Just your feed, with the menu on the left.")}
       ${browserWindow({ x: 130, y: 220, width: 1180, height: 760, site: fileUri(path.join(SRC, "feed-cards.png")), pageColour: CREAM, popup })}`,
   });
 }
@@ -163,7 +164,7 @@ async function slideCalmer(browser) {
 async function slideTwitter(browser) {
   const popup = await popupPicture(browser, "twitter");
   return page({
-    body: `${heading("Or the look of Twitter", "Pick a theme in the extension’s menu, or switch it off for a moment.")}
+    body: `${heading("Or make it actually look like Twitter", "Pick a look in the extension’s menu, or switch it off for a moment.")}
       ${browserWindow({ x: 130, y: 220, width: 1180, height: 760, site: fileUri(path.join(SRC, "feed-twitter.png")), pageColour: "#f3f5f7", popup })}`,
   });
 }
@@ -208,7 +209,7 @@ const PROMOS = [
         body: `<div style="position:absolute; left:80px; top:0; bottom:0; width:480px; display:flex; flex-direction:column; justify-content:center; gap:22px">
             <img src="${ICON}" style="width:96px; border-radius:20px; box-shadow:0 8px 24px rgba(0,0,0,0.25)">
             ${name(54)}
-            <p style="font-size:22px; line-height:1.4; opacity:0.85">Your feed in one column and a slim menu.<br>Nothing beside it, easy to read.</p></div>
+            <p style="font-size:22px; line-height:1.4; opacity:0.85">No news, trends or suggestions.<br>Just your feed, with the menu on the left.</p></div>
           ${browserWindow({ x: 620, y: 70, width: 900, height: 560, viewport: 1100, site: fileUri(path.join(SRC, "feed-cards.png")), pageColour: CREAM })}`,
       }),
   },
