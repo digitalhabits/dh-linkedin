@@ -95,7 +95,8 @@ LinkedIn" in the App Store, as 0.7.0 did.
 Raise `version` in `extension/manifest.json` and `MARKETING_VERSION` (plus the build
 number) in the Xcode project, rebuild the zips and archive again. Make new slides when the look changes.
 
-Then submit the browser versions with GitHub Actions (below), and the Mac app from Xcode.
+Then submit to Chrome and Firefox with GitHub Actions (below), and the Mac app from Xcode.
+Edge is not submitted from the workflow: Edge installs from the Chrome Web Store.
 If the description, tiles or screenshots changed, update those in each store's dashboard
 as well: the workflow only sends the package.
 
@@ -103,11 +104,10 @@ as well: the workflow only sends the package.
 
 `.github/workflows/release.yml`, run by hand: Actions → "Submit to add-on stores" → Run
 workflow. It builds the version in the manifest with `scripts/build.sh` and submits the
-zips to the stores you tick, as Focus and Phone-Free 2FA do. Optionally type what's new
+zip to Chrome and/or Firefox, as Focus and Phone-Free 2FA do. Optionally type what's new
 for the Firefox listing.
 
 - It skips Chrome or Firefox if that store already has the version, so a failed run can be run again.
-- Edge refuses a new package while one is in review: untick Edge then.
 - The name and summary come from the manifest and update with it. The description, tiles
   and screenshots do not.
 
@@ -128,12 +128,9 @@ paste them from where you keep them (for Chrome, the service account's JSON key 
 | `CHROME_SERVICE_ACCOUNT_PRIVATE_KEY` | `private_key` in the same file, the whole PEM block |
 | `FIREFOX_JWT_ISSUER` | addons.mozilla.org → Tools → Manage API Keys |
 | `FIREFOX_JWT_SECRET` | the same page |
-| `EDGE_CLIENT_ID` | Partner Center → Edge → Publish API |
-| `EDGE_API_KEY` | the same page |
 
 The store ids (Chrome `agdgillnjpajlpmlkpkejjjigoppckpj`, Firefox
-`dh-linkedin@digitalhabits.org`, Edge product `6d0d99c1-680c-4a71-b1bb-07954e8e3702`) are
-public and set in the workflow itself.
+`dh-linkedin@digitalhabits.org`) are public and set in the workflow itself.
 
 The Chrome service account must be linked to the publisher account (Chrome Web Store
 dashboard → Account → service accounts). It already is if Focus submits with it.

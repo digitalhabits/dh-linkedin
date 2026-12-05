@@ -1,9 +1,9 @@
-name: Submit to add-on stores (Chrome, Firefox, Edge)
+name: Submit to add-on stores (Chrome, Firefox)
 
 # Manual only (Actions tab → this workflow → Run workflow). Builds the version
 # in extension/manifest.json and submits it to the stores ticked below.
 # Raise the version in the manifest first. The Mac app goes through Xcode, not
-# here.
+# here. Edge is not submitted: Edge installs from the Chrome Web Store.
 #
 # Only the package is submitted. The name and summary come from the manifest,
 # so they update with it; the long description, the promo tiles and the
@@ -20,10 +20,6 @@ on:
         description: Submit to Firefox Add-ons
         type: boolean
         default: true
-      submit_edge:
-        description: Submit to Microsoft Edge Add-ons
-        type: boolean
-        default: true
       release_notes:
         description: What's new, shown on the Firefox listing (optional)
         type: string
@@ -36,8 +32,8 @@ permissions:
 # Two jobs, as in Phone-Free 2FA, so no third-party code runs next to the
 # store keys without someone approving it:
 #
-#   build    builds the zips with scripts/build.sh. No store keys.
-#   publish  submits those exact zips. Runs in the "store-release"
+#   build    builds the zip with scripts/build.sh. No store keys.
+#   publish  submits that exact zip. Runs in the "store-release"
 #            environment, which holds the store keys and asks a reviewer to
 #            approve each run (Settings → Environments). The publisher is
 #            installed from a committed lockfile with install scripts off.
@@ -49,7 +45,6 @@ permissions:
 env:
   CHROME_EXTENSION_ID: agdgillnjpajlpmlkpkejjjigoppckpj
   FIREFOX_EXTENSION_ID: dh-linkedin@digitalhabits.org
-  EDGE_PRODUCT_ID: 6d0d99c1-680c-4a71-b1bb-07954e8e3702
 
 jobs:
   build:
@@ -66,22 +61,20 @@ jobs:
         with:
           node-version: 24
 
-      - name: Build the zips
+      - name: Build the zip
         id: build
         run: |
           set -euo pipefail
           VERSION=$(jq -r .version extension/manifest.json)
           ./scripts/build.sh
-          (cd dist && sha256sum "dh-linkedin-v${VERSION}.zip" "dh-linkedin-edge-v${VERSION}.zip" | tee SHA256SUMS)
+          (cd dist && sha256sum "dh-linkedin-v${VERSION}.zip" | tee SHA256SUMS)
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
           echo "sha256=$(base64 -w0 dist/SHA256SUMS)" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: store-zips
-          path: |
-            dist/dh-linkedin-v${{ steps.build.outputs.version }}.zip
-            dist/dh-linkedin-edge-v${{ steps.build.outputs.version }}.zip
+          name: store-zip
+          path: dist/dh-linkedin-v${{ steps.build.outputs.version }}.zip
           if-no-files-found: error
 
   publish:
@@ -102,10 +95,10 @@ jobs:
       # Submit exactly what the build job made, not a rebuild.
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: store-zips
+          name: store-zip
           path: dist
 
-      - name: Check the zips
+      - name: Check the zip
         env:
           SHA256: ${{ needs.build.outputs.sha256 }}
         run: |
@@ -122,7 +115,6 @@ jobs:
         env:
           SUBMIT_CHROME: ${{ inputs.submit_chrome }}
           SUBMIT_FIREFOX: ${{ inputs.submit_firefox }}
-          SUBMIT_EDGE: ${{ inputs.submit_edge }}
           # Chrome Web Store API v2, with a Google Cloud service account.
           CHROME_API_VERSION: v2
           CHROME_PUBLISHER_ID: ${{ secrets.CHROME_PUBLISHER_ID }}
@@ -130,12 +122,9 @@ jobs:
           CHROME_SERVICE_ACCOUNT_PRIVATE_KEY: ${{ secrets.CHROME_SERVICE_ACCOUNT_PRIVATE_KEY }}
           FIREFOX_JWT_ISSUER: ${{ secrets.FIREFOX_JWT_ISSUER }}
           FIREFOX_JWT_SECRET: ${{ secrets.FIREFOX_JWT_SECRET }}
-          EDGE_CLIENT_ID: ${{ secrets.EDGE_CLIENT_ID }}
-          EDGE_API_KEY: ${{ secrets.EDGE_API_KEY }}
         run: |
           set -euo pipefail
           MAIN="dist/dh-linkedin-v${VERSION}.zip"
-          EDGE="dist/dh-linkedin-edge-v${VERSION}.zip"
           ARGS=()
           missing=()
 
@@ -157,15 +146,6 @@ jobs:
               echo "Firefox Add-ons already has ${VERSION}: skipping."
             else
               ARGS+=(--firefox-zip "$MAIN")
-            fi
-          fi
-          # Edge has no "which versions do you have" call, and refuses a new
-          # package while one is in review: untick Edge in that case.
-          if [ "$SUBMIT_EDGE" = true ]; then
-            if [ -z "${EDGE_API_KEY}" ]; then
-              missing+=(Edge)
-            else
-              ARGS+=(--edge-zip "$EDGE")
             fi
           fi
 
