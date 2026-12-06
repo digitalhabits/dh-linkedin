@@ -106,7 +106,31 @@ function markPosts() {
   }
 }
 
+// LinkedIn's top bar. It used to carry data-testid="primary-nav", which the
+// CSS hangs off; newer versions of the page dropped it, so find the same
+// element by structure instead and tag it data-lt-nav: the wrapper two levels
+// above the main menu (<header> … <div> <div> <nav>), whose first child holds
+// the logo and search.
+let nav = null;
+function markNav() {
+  if (nav?.isConnected || document.querySelector('[data-testid="primary-nav"]')) return;
+  for (const header of document.querySelectorAll('header')) {
+    if (header.closest('.global-nav')) continue;
+    const el = header.querySelector('nav')?.parentElement?.parentElement;
+    if (el && header.contains(el) && el !== header && el.querySelector(':scope > div > [role="button"]:first-child')) {
+      el.setAttribute('data-lt-nav', '');
+      // The wrappers LinkedIn added between the header and the menu.
+      for (let w = el.parentElement; w && w !== header; w = w.parentElement) {
+        w.setAttribute('data-lt-nav-wrap', '');
+      }
+      nav = el;
+      return;
+    }
+  }
+}
+
 function apply() {
+  markNav();
   if (enabled) {
     const mode = pageMode();
     root.setAttribute('data-lt', mode);
@@ -133,7 +157,11 @@ function schedule() {
 }
 
 apply(); // before first paint, so the page doesn't jump
-new MutationObserver(schedule).observe(root, { childList: true, subtree: true });
+// Tag the menu as soon as LinkedIn draws it, so it never shows at the top.
+new MutationObserver(() => {
+  if (!nav?.isConnected) markNav();
+  schedule();
+}).observe(root, { childList: true, subtree: true });
 
 // LinkedIn is a single-page app: catch in-page navigation too.
 if (window.navigation) {

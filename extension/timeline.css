@@ -92,7 +92,7 @@ html[data-lt="page"]:not([data-lt-dark]) body {
 html[data-lt] {
   /* ── Top bar → left-hand nav ─────────────────────────────────────────── */
 
-  header:has([data-testid="primary-nav"]) {
+  header:has(:is([data-testid="primary-nav"], [data-lt-nav])) {
     position: fixed !important;
     top: 0;
     left: var(--lt-left);
@@ -105,12 +105,12 @@ html[data-lt] {
   }
 
   /* Give back the strip the top bar used to occupy. */
-  div:has(> header [data-testid="primary-nav"]) {
+  div:has(> header :is([data-testid="primary-nav"], [data-lt-nav])) {
     height: 0 !important;
     min-height: 0 !important;
   }
 
-  div:has(> div > header [data-testid="primary-nav"]) {
+  div:has(> div > header :is([data-testid="primary-nav"], [data-lt-nav])) {
     grid-template-rows: 0 minmax(0, 1fr) !important;
   }
 
@@ -118,17 +118,17 @@ html[data-lt] {
      feed scrolls in a box of its own, not the page, so the empty part of
      the bar would swallow the scroll wheel: let the pointer through it to the
      page underneath, and catch it only on what the bar holds. */
-  header:has([data-testid="primary-nav"]),
-  [data-testid="primary-nav"] {
+  header:has(:is([data-testid="primary-nav"], [data-lt-nav])),
+  :is([data-testid="primary-nav"], [data-lt-nav]) {
     pointer-events: none;
   }
 
-  header:has([data-testid="primary-nav"]) > :not([data-testid="primary-nav"]),
-  [data-testid="primary-nav"] > * {
+  header:has(:is([data-testid="primary-nav"], [data-lt-nav])) > :not(:is([data-testid="primary-nav"], [data-lt-nav])),
+  :is([data-testid="primary-nav"], [data-lt-nav]) > * {
     pointer-events: auto;
   }
 
-  [data-testid="primary-nav"] {
+  :is([data-testid="primary-nav"], [data-lt-nav]) {
     height: 100%;
     box-sizing: border-box;
     padding: 4px 8px !important;
@@ -137,8 +137,79 @@ html[data-lt] {
     border: 0 !important;
   }
 
+  /* Newer LinkedIn: the bar sits in extra wrappers, and lays its pieces out
+     in a row. Let the wrappers fill the column, and stack the pieces. */
+  [data-lt-nav-wrap]:not([data-display-contents]) {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: 0 !important;
+  }
+
+  [data-lt-nav] {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+  }
+
+  /* Its pieces sit at the top, not spread down the column. */
+  [data-lt-nav] > * {
+    flex: none !important;
+  }
+
+  [data-lt-nav] > div:empty {
+    display: none !important;
+  }
+
+  /* Logo above a full-width search. */
+  [data-lt-nav] > div:has(> [role="button"]:first-child) {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: auto !important;
+  }
+
+  [data-lt-nav] > div > div:has([role="search"]),
+  [data-lt-nav] [role="search"] {
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  /* "Me" is a menu of its own in newer LinkedIn, not a nav item: give it
+     the same pill as the items above it. */
+  [data-lt-nav] #meMenuV2WideComponentRef > [role="button"] {
+    display: flex !important;
+    align-items: center !important;
+    width: fit-content !important;
+    height: 50px !important;
+    padding: 0 13px 0 21px !important; /* avatar in line with the icons */
+    border-radius: 9999px;
+    color: var(--lt-text) !important;
+  }
+
+  [data-lt-nav] #meMenuV2WideComponentRef > [role="button"]:hover {
+    background: var(--lt-hover);
+  }
+
+  /* In a narrow window the column holds icons only (the labels come back
+     in the wide-window rules further down). Newer LinkedIn shows labels
+     under its icons, so hide them here. */
+  [data-lt-nav] nav li > :is(a, button) > span:last-child,
+  [data-lt-nav] #meMenuV2WideComponentRef [role="button"] > div > div:first-child > div {
+    display: none !important;
+  }
+
   /* Every wrapper between the bar and its links stacks vertically. */
-  [data-testid="primary-nav"] div:has(nav) {
+  :is([data-testid="primary-nav"], [data-lt-nav]) div:has(nav) {
     display: flex !important;
     flex: none !important;
     flex-direction: column !important;
@@ -153,19 +224,20 @@ html[data-lt] {
   }
 
   /* "For Business" app grid and the Premium upsell. */
-  [data-testid="primary-nav"] hr,
-  [data-testid="primary-nav"] hr ~ nav {
+  :is([data-testid="primary-nav"], [data-lt-nav]) hr,
+  :is([data-testid="primary-nav"], [data-lt-nav]) hr ~ *,
+  :is([data-testid="primary-nav"], [data-lt-nav]) hr ~ div:has(nav) {
     display: none !important;
   }
 
   /* Logo */
-  [data-testid="primary-nav"] > div > [role="button"]:first-child {
+  :is([data-testid="primary-nav"], [data-lt-nav]) > div > [role="button"]:first-child {
     width: fit-content;
     margin: 8px 0 4px 11px !important;
   }
 
   /* Search */
-  [data-testid="primary-nav"] > div > div:has([role="search"]) {
+  :is([data-testid="primary-nav"], [data-lt-nav]) > div > div:has([role="search"]) {
     margin: 0 0 4px 0 !important;
   }
 
@@ -177,18 +249,18 @@ html[data-lt] {
     max-width: calc(100vw - 16px) !important;
   }
 
-  [data-testid="primary-nav"] nav ul {
+  :is([data-testid="primary-nav"], [data-lt-nav]) nav ul {
     flex-direction: column !important;
     align-items: flex-start !important;
     gap: 4px;
     width: 100%;
   }
 
-  [data-testid="primary-nav"] nav li {
+  :is([data-testid="primary-nav"], [data-lt-nav]) nav li {
     width: 100%;
   }
 
-  [data-testid="primary-nav"] nav li > :is(a, button) {
+  :is([data-testid="primary-nav"], [data-lt-nav]) nav li > :is(a, button) {
     flex-direction: row !important;
     align-items: center !important;
     justify-content: flex-start !important;
@@ -204,18 +276,18 @@ html[data-lt] {
     color: var(--lt-text) !important;
   }
 
-  [data-testid="primary-nav"] nav li > :is(a, button):hover {
+  :is([data-testid="primary-nav"], [data-lt-nav]) nav li > :is(a, button):hover {
     background: var(--lt-hover);
   }
 
   /* LinkedIn's "current page" underline. */
-  [data-testid="primary-nav"] nav li > :is(a, button)::after {
+  :is([data-testid="primary-nav"], [data-lt-nav]) nav li > :is(a, button)::after {
     display: none !important;
   }
 
   /* Unread counts: the theme's own colour, not alarm red. The count sits
      next to the icon, inside the same span. */
-  [data-testid="primary-nav"] nav li > :is(a, button) span:has(> svg) > span {
+  :is([data-testid="primary-nav"], [data-lt-nav]) nav li > :is(a, button) span:has(> svg) > span {
     background: var(--lt-badge, #536471) !important;
     color: #fff !important;
   }
@@ -223,10 +295,12 @@ html[data-lt] {
 
 /* ── The same nav on pages still in LinkedIn's older design ──────────────
    (Messaging, company pages, settings…). Their top bar is a different
-   piece of page, with readable class names. */
+   piece of page, with readable class names: .global-nav, or in its newer
+   version .global-nav-v2, which splits the links over two <nav>s and keeps
+   a second copy of logo and search for narrow windows. */
 
 html[data-lt] {
-  .global-nav {
+  :is(.global-nav, .global-nav-v2) {
     position: fixed !important;
     top: 0 !important;
     left: var(--lt-left) !important;
@@ -239,11 +313,11 @@ html[data-lt] {
     pointer-events: none; /* as above: scrolling goes through the empty part */
   }
 
-  .global-nav > * {
+  :is(.global-nav, .global-nav-v2) > * {
     pointer-events: auto;
   }
 
-  .global-nav__content {
+  :is(.global-nav__content, .global-nav-v2__content) {
     display: flex !important;
     flex-direction: column !important;
     align-items: stretch !important;
@@ -256,7 +330,8 @@ html[data-lt] {
   }
 
   /* Logo */
-  .global-nav__content > a:first-child {
+  .global-nav__content > a:first-child,
+  .global-nav-v2__start > a:first-child {
     width: fit-content;
     margin: 8px 0 4px 11px !important;
   }
@@ -266,9 +341,39 @@ html[data-lt] {
     height: auto !important;
   }
 
-  .global-nav__nav {
+  .global-nav__nav,
+  .global-nav-v2__nav {
     width: 100% !important;
     height: auto !important;
+    margin: 0 !important;
+  }
+
+  /* v2: logo above search, and Me under the other links. */
+  .global-nav-v2__start {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 4px;
+    width: auto !important;
+    margin: 0 !important;
+  }
+
+  .global-nav-v2__end > ul {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 4px;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* v2: "For Business" and what follows it, and the narrow-window copy. */
+  .global-nav-v2__end .global-nav-v2__divider,
+  .global-nav-v2__end .global-nav__app-launcher-menu,
+  .global-nav-v2__end .global-nav__app-launcher-menu ~ *,
+  .global-nav-v2__content-overflow {
+    display: none !important;
   }
 
   .global-nav__primary-items {
@@ -316,7 +421,7 @@ html[data-lt] {
   }
 
   /* Unread counts, as above. */
-  .global-nav .notification-badge {
+  :is(.global-nav, .global-nav-v2) .notification-badge {
     background: var(--lt-badge, #536471) !important;
     color: #fff !important;
   }
@@ -485,7 +590,7 @@ html[data-lt]:is([data-lt-theme="cards"], [data-lt-theme="twitter"]) {
     background: var(--lt-card) !important;
   }
 
-  [data-testid="primary-nav"] [role="search"] input {
+  :is([data-testid="primary-nav"], [data-lt-nav]) [role="search"] input {
     background: #fff !important;
   }
 
@@ -535,7 +640,7 @@ html[data-lt][data-lt-theme="cards"] {
 
 html[data-lt][data-lt-theme="twitter"] {
   /* Search: grey pill, no border. */
-  [data-testid="primary-nav"] [role="search"] input {
+  :is([data-testid="primary-nav"], [data-lt-nav]) [role="search"] input {
     border: 0 !important;
     border-radius: 9999px !important;
     background: #eff3f4 !important;
@@ -697,28 +802,28 @@ html[data-lt][data-lt-theme="cards"] [componentkey^="container-update-list"] [ro
 /* Labels next to the icons, once the nav is wide enough to hold them. */
 @media (min-width: 1120px) {
   html[data-lt] {
-    [data-testid="primary-nav"] {
+    :is([data-testid="primary-nav"], [data-lt-nav]) {
       padding-right: 16px !important;
     }
 
     /* Search box fills the nav column instead of keeping its top-bar width. */
-    [data-testid="primary-nav"] > div > div:has([role="search"]),
-    [data-testid="primary-nav"] [role="search"],
-    [data-testid="primary-nav"] [role="search"] > div,
-    [data-testid="primary-nav"] [role="search"] input {
+    :is([data-testid="primary-nav"], [data-lt-nav]) > div > div:has([role="search"]),
+    :is([data-testid="primary-nav"], [data-lt-nav]) [role="search"],
+    :is([data-testid="primary-nav"], [data-lt-nav]) [role="search"] > div,
+    :is([data-testid="primary-nav"], [data-lt-nav]) [role="search"] input {
       box-sizing: border-box !important;
       width: 100% !important;
       min-width: 0 !important;
       max-width: 100% !important;
     }
 
-    [data-testid="primary-nav"] nav li > :is(a, button) {
+    :is([data-testid="primary-nav"], [data-lt-nav]) nav li > :is(a, button) {
       gap: 20px;
       padding-right: 24px !important;
     }
 
-    [data-testid="primary-nav"] nav li > :is(a, button) > span:last-child,
-    [data-testid="primary-nav"] nav li > :is(a, button) > span:last-child > span {
+    :is([data-testid="primary-nav"], [data-lt-nav]) nav li > :is(a, button) > span:last-child,
+    :is([data-testid="primary-nav"], [data-lt-nav]) nav li > :is(a, button) > span:last-child > span {
       position: static !important;
       display: inline-flex !important;
       flex-direction: row !important;
@@ -735,12 +840,29 @@ html[data-lt][data-lt-theme="cards"] [componentkey^="container-update-list"] [ro
       color: inherit !important;
     }
 
-    [data-testid="primary-nav"] nav li > [aria-current] span {
+    :is([data-testid="primary-nav"], [data-lt-nav]) nav li > [aria-current] span {
       font-weight: 700 !important;
     }
 
+    /* Avatar and "Me" side by side, like the items above. */
+    [data-lt-nav] #meMenuV2WideComponentRef [role="button"] > div > div:first-child {
+      flex-direction: row !important;
+      align-items: center !important;
+      gap: 20px;
+    }
+
+    [data-lt-nav] #meMenuV2WideComponentRef [role="button"] > div > div:first-child > div {
+      display: flex !important;
+    }
+
+    [data-lt-nav] #meMenuV2WideComponentRef [role="button"] p {
+      font-size: 20px !important;
+      line-height: 24px !important;
+      color: inherit !important;
+    }
+
     /* The same for the older design's nav. */
-    .global-nav__content {
+    :is(.global-nav__content, .global-nav-v2__content) {
       padding-right: 16px !important;
     }
 
