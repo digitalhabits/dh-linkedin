@@ -64,6 +64,7 @@ function shellPath() {
 const fileUri = (file) => `data:image/${file.endsWith(".svg") ? "svg+xml" : "png"};base64,${fs.readFileSync(file).toString("base64")}`;
 const pngUri = (buffer) => `data:image/png;base64,${buffer.toString("base64")}`;
 const ICON = fileUri(path.join(EXT, "icons/icon.svg"));
+const TOOLBAR = fileUri(path.join(EXT, "icons/toolbar.svg")); // the toolbar button: the mark, no tile
 
 // ---------------------------------------------------------------------------
 // The popup
@@ -127,7 +128,7 @@ function browserWindow({ x, y, width, height, site, pageColour, viewport = 1280,
       <div style="height:${bar}px; background:#eceef1; display:flex; align-items:center; gap:14px; padding:0 14px; border-bottom:1px solid #d9dce1">
         <span style="display:flex; gap:7px">${["#ee6a5f", "#f5bd4f", "#61c454"].map((c) => `<i style="width:11px;height:11px;border-radius:50%;background:${c};display:block"></i>`).join("")}</span>
         <span style="flex:1; height:26px; border-radius:13px; background:#fff; color:#4a5565; font:14px/26px -apple-system, 'Helvetica Neue', sans-serif; padding:0 14px">linkedin.com/feed</span>
-        <span style="width:30px; height:30px; border-radius:8px; display:grid; place-items:center; background:${popup ? "#d7dbe1" : "transparent"}"><img src="${ICON}" style="width:22px"></span>
+        <span style="width:30px; height:30px; border-radius:8px; display:grid; place-items:center; background:${popup ? "#d7dbe1" : "transparent"}"><img src="${TOOLBAR}" style="width:18px"></span>
       </div>
       <img src="${site}" style="position:absolute; left:${siteX}px; top:${bar}px; width:${siteW}px; display:block">
     </div>${pop ? `<div style="position:absolute; left:${x}px; top:${y}px; width:${width}px; height:${height}px">${pop}</div>` : ""}`;

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1e2d3e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- The toolbar button: the mark alone, no tile, like the other icons in a
+       browser's toolbar; a heavier line so it reads at 16 px. -->
+  <path d="M5 4v16"/>
+  <path d="M9.5 6h10.5"/>
+  <path d="M9.5 12h10.5"/>
+  <path d="M9.5 18h7"/>
+</svg>

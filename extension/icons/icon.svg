@@ -1,11 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Digital Habits: Calm LinkedIn">
-  <!-- Same family as the other tool logos: cream tile, navy line art, one teal accent.
-       A nav rail on the left, a single column of posts on the right. -->
-  <rect width="64" height="64" rx="14" fill="#f1eeea"/>
-  <g fill="none" stroke-linecap="round" stroke-width="5.5">
-    <line x1="17" y1="15" x2="17" y2="49" stroke="#1e2d3e"/>
-    <line x1="29" y1="18" x2="48" y2="18" stroke="#2a9d8f"/>
-    <line x1="29" y1="32" x2="48" y2="32" stroke="#1e2d3e"/>
-    <line x1="29" y1="46" x2="42" y2="46" stroke="#1e2d3e"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="Digital Habits: Calm LinkedIn">
+  <!-- The Centre's green tile with a thin cream line drawing, as the other
+       Digital Habits tools: the menu on the left, a calm column of posts.
+       Drawn on a 24-unit grid (as Lucide icons are), placed with the same
+       transform as the Mail app's icon. -->
+  <rect width="1024" height="1024" rx="230" fill="#005d53"/>
+  <g fill="none" stroke="#f5f1ea" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" transform="translate(104,104) scale(34)">
+    <path d="M5 4.5v15"/>
+    <path d="M9.5 6.5h10"/>
+    <path d="M9.5 12h10"/>
+    <path d="M9.5 17.5h6.5"/>
   </g>
 </svg>
