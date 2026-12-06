@@ -97,32 +97,94 @@ h1 small {
   outline-offset: 2px;
 }
 
-/* The usage count switch, quiet, under the themes. */
-.usage {
+/* Settings: a gear at the top right, as in the other Digital Habits
+   extensions, opens a panel in place of the themes. */
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-right: -6px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: rgba(27, 61, 74, 0.72);
+  cursor: pointer;
+}
+
+.icon-button:hover,
+.icon-button[aria-expanded="true"] {
+  background: var(--sand);
+  color: var(--ink);
+}
+
+.icon-button:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 1px;
+}
+
+.icon-button[hidden],
+#settings[hidden],
+fieldset[hidden] {
+  display: none;
+}
+
+h2 {
+  margin: 0 0 12px;
+  font: 600 13px/1.2 "Schibsted Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: rgba(27, 61, 74, 0.72);
+}
+
+h2 small {
+  float: right;
+  font-weight: 400;
+}
+
+.setting {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
-  font-size: 12px;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
   font-weight: 600;
   cursor: pointer;
 }
 
-.usage[hidden] {
-  display: none;
+.setting > span:first-child {
+  flex: 1;
 }
 
-.usage input {
-  margin: 1px 0 0;
-  accent-color: var(--green);
-}
-
-.usage small {
+.setting small {
   display: block;
+  margin-top: 2px;
+  font-size: 12px;
   font-weight: 400;
   color: rgba(27, 61, 74, 0.72);
+}
+
+.done {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 8px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--cream);
+  font: 600 14px/1.2 "Schibsted Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  cursor: pointer;
+}
+
+.done:hover {
+  background: var(--green);
+}
+
+.done:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
 }
 
 fieldset {

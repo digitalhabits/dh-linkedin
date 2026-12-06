@@ -13,6 +13,13 @@
         <input type="checkbox" id="enabled" />
         <span></span>
       </label>
+      <button type="button" id="settings-button" class="icon-button" title="Settings" aria-label="Settings" aria-expanded="false" aria-controls="settings" hidden>
+        <!-- Lucide "settings", as in the other Digital Habits extensions -->
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09c.65 0 1.24-.37 1.51-1a1.65 1.65 0 0 0-.33-1.82l-.06-.06A2 2 0 1 1 7.04 3.3l.06.06c.48.48 1.18.62 1.82.33A1.65 1.65 0 0 0 10.42 2.2V2a2 2 0 1 1 4 0v.09c0 .65.37 1.24 1 1.51.64.29 1.34.15 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06c-.48.48-.62 1.18-.33 1.82.27.63.86 1 1.51 1H22a2 2 0 1 1 0 4h-.09c-.65 0-1.24.37-1.51 1Z" />
+        </svg>
+      </button>
     </header>
 
     <fieldset id="themes">
@@ -31,10 +38,17 @@
       </label>
     </fieldset>
 
-    <label class="usage" id="usage" hidden>
-      <input type="checkbox" id="usage-ping" />
-      <span>Send anonymous usage count<small>One count a day, so we know how many people use it. Nothing about you or LinkedIn.</small></span>
-    </label>
+    <section id="settings" hidden>
+      <h2>Settings<small id="version"></small></h2>
+      <label class="setting">
+        <span>Send anonymous usage count<small>One count a day, so we know how many people use it. Nothing about you or LinkedIn.</small></span>
+        <span class="switch">
+          <input type="checkbox" id="usage-ping" />
+          <span></span>
+        </span>
+      </label>
+      <button type="button" id="settings-done" class="done">Done</button>
+    </section>
 
     <script src="popup.js"></script>
   </body>

@@ -24,16 +24,28 @@ themes.addEventListener('change', (event) => {
   ext.storage.local.set({ theme: event.target.value });
 });
 
-// The anonymous daily count (see background.js). Firefox sends none, so it
-// shows no switch.
-const usage = document.getElementById('usage');
+// Settings, behind the gear: for now only the anonymous daily count (see
+// background.js). Firefox sends no count, so it shows no gear.
+const settingsButton = document.getElementById('settings-button');
+const settings = document.getElementById('settings');
 const usageBox = document.getElementById('usage-ping');
+
+function showSettings(open) {
+  settings.hidden = !open;
+  themes.hidden = open;
+  settingsButton.setAttribute('aria-expanded', String(open));
+}
+
 if (!ext.runtime.getURL('').startsWith('moz-extension://')) {
-  usage.hidden = false;
+  settingsButton.hidden = false;
+  const version = ext.runtime.getManifest?.().version;
+  if (version) document.getElementById('version').textContent = 'Version ' + version;
   ext.storage.local.get('usagePingEnabled').then((stored) => {
     usageBox.checked = stored.usagePingEnabled !== false;
   });
   usageBox.addEventListener('change', () => {
     ext.storage.local.set({ usagePingEnabled: usageBox.checked });
   });
+  settingsButton.addEventListener('click', () => showSettings(settings.hidden));
+  document.getElementById('settings-done').addEventListener('click', () => showSettings(false));
 }
