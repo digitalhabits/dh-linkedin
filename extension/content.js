@@ -31,6 +31,7 @@ const PROMOTED_LABELS = new Set([
 // Pages that are a list of posts, and get the one-column feed layout.
 const POST_LISTS = [
   /^\/feed(\/|$)/,                       // feed, Network tab, a single post
+  /^\/posts\//,                          // a single post, by its share link
   /^\/notifications(\/|$)/,
   /^\/in\/[^/]+\/recent-activity(\/|$)/, // someone's posts, comments…
 ];

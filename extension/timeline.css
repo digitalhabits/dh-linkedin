@@ -389,6 +389,12 @@ html[data-lt] {
     height: auto !important;
   }
 
+  /* LinkedIn moves links it thinks will not fit into a "More" menu and
+     hides them; in a column they all fit. */
+  .global-nav__primary-item--hidden {
+    visibility: visible !important;
+  }
+
   /* "For Business" and what follows it (Advertise, Premium). */
   .global-nav__primary-item:has([class*="app-launcher"]),
   .global-nav__primary-item:has([class*="app-launcher"]) ~ li {
@@ -438,9 +444,12 @@ html[data-lt] {
 html[data-lt="page"] {
   /* Everything moves right of the nav; LinkedIn's centred page then centres
      itself in what is left. */
-  body {
+  /* Only where there is a nav: a few pages (Premium sign-up, Settings)
+     have no menu at all and keep LinkedIn's own layout. */
+  body:has(:is([data-testid="primary-nav"], [data-lt-nav], .global-nav, .global-nav-v2)) {
     box-sizing: border-box;
     padding-left: calc(var(--lt-left) + var(--lt-navw) + 24px) !important;
+    padding-right: 16px !important;
   }
 
   /* The wrappers around the page are pinned to the window's full width. */
@@ -452,14 +461,36 @@ html[data-lt="page"] {
 
   /* LinkedIn lays its pages out on a grid of fixed 24px columns, 1128px in
      all. Let the columns shrink, so the page fits a narrower space. */
+  main#workspace > div,
+  main#workspace > div > div {
+    min-width: 0 !important;
+  }
+
   main#workspace > div {
-    width: auto !important;
+    width: 100% !important; /* not its content's width: job search's header
+                               does not wrap and would push the page wider */
     max-width: var(--lt-pagew) !important;
     margin-inline: auto !important;
   }
 
-  main#workspace > div > div {
+  /* Job search gives the page a minimum width of 960px. */
+  main#workspace {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  main#workspace > div > div:not(:has(> header)) {
     grid-template-columns: repeat(24, [col-start] minmax(0, 1fr) [col-end]) !important;
+  }
+
+  /* Job search lays out by named areas instead (a header above a list and
+     the job beside it): keep those, just let the one column shrink. */
+  main#workspace > div > div:has(> header) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  /* …and the list beside the job, in LinkedIn's own 2 : 3 proportion. */
+  main#workspace > div > div:has(> header) > div:has(> :nth-child(2)) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) !important;
   }
 
   /* The right-hand sidebar (people also viewed, suggestions, ads, links):
@@ -796,6 +827,54 @@ html[data-lt][data-lt-theme="cards"] [componentkey^="container-update-list"] [ro
 
   hr {
     visibility: hidden;
+  }
+}
+
+/* Narrow window: the icon rail has no room for LinkedIn's search field, so it
+   shrinks to a round magnifier and opens out over the page while in use. */
+@media (max-width: 1119px) {
+  html[data-lt] {
+    :is([data-testid="primary-nav"], [data-lt-nav]) [role="search"],
+    :is([data-testid="primary-nav"], [data-lt-nav]) [role="search"] > div,
+    :is([data-testid="primary-nav"], [data-lt-nav]) [role="search"] input {
+      box-sizing: border-box !important;
+      width: 48px !important;
+      min-width: 0 !important;
+      max-width: 48px !important;
+    }
+
+    :is([data-testid="primary-nav"], [data-lt-nav]) [role="search"] {
+      margin-left: -4px !important;
+    }
+
+    /* Older design: its own narrow-window search button carries a label. */
+    .search-global-typeahead__collapsed-search-button-text {
+      display: none !important;
+    }
+
+    /* A click on the magnifier goes to the field underneath it. */
+    :is([data-testid="primary-nav"], [data-lt-nav]) [role="search"] svg {
+      pointer-events: none;
+    }
+
+    :is([data-testid="primary-nav"], [data-lt-nav]) [role="search"] input:not(:focus) {
+      cursor: pointer;
+      &::placeholder {
+        color: transparent !important;
+      }
+    }
+
+    :is([data-testid="primary-nav"], [data-lt-nav]) [role="search"]:focus-within,
+    :is([data-testid="primary-nav"], [data-lt-nav]) [role="search"]:focus-within > div,
+    :is([data-testid="primary-nav"], [data-lt-nav]) [role="search"] input:focus {
+      width: 300px !important;
+      max-width: calc(100vw - 16px) !important;
+    }
+
+    :is([data-testid="primary-nav"], [data-lt-nav]) [role="search"]:focus-within {
+      position: relative;
+      z-index: 10;
+    }
   }
 }
 
