@@ -10,9 +10,9 @@
  * from the real popup.html, with a stand-in for the browser's extension API,
  * so a slide is never older than the popup.
  *
- * The LinkedIn pictures are in store-listing/source-pictures/. They are the
- * real LinkedIn with the extension on, but with made-up people and posts
- * (store-listing/stand-in-feed.js), so no real person is shown.
+ * The LinkedIn pictures are in store-listing/source-pictures/: Ulrik's real
+ * feed, before and with the extension on, with everyone but him and the
+ * Centre blurred out (store-listing/blur-feed.js).
  *
  * Sizes:
  *   chrome  1280 x 800   Chrome Web Store, Edge Add-ons and Firefox Add-ons
@@ -114,11 +114,11 @@ const SHADOW = "box-shadow: 0 0 0 1.5px rgba(27,61,74,0.2), 0 18px 44px rgba(20,
  * the middle and the page colour around it, as LinkedIn looks with the
  * extension on.
  */
-function browserWindow({ x, y, width, height, site, pageColour, viewport = 1280, popup }) {
+function browserWindow({ x, y, width, height, site, pageColour, viewport = 1280, popup, siteWidth = 883, feedCentre = 0.634 }) {
   const bar = 42;
   const k = width / viewport; // window px per LinkedIn CSS px
-  const siteW = 883 * k;
-  const feedCentre = 0.634; // the middle of the feed, as a share of the picture's width
+  const siteW = siteWidth * k; // siteWidth: the picture's width in LinkedIn CSS px
+  // feedCentre: the middle of the feed, as a share of the picture's width
   const siteX = width / 2 - siteW * feedCentre;
   const pop = popup
     ? `<div style="position:absolute; right:14px; top:${bar - 4}px; width:${popup.width}px; height:${popup.height}px;
@@ -154,6 +154,17 @@ const heading = (title, line) => `
   <h1 style="position:absolute; left:0; right:0; top:58px; text-align:center; font-size:56px">${title}</h1>
   <p style="position:absolute; left:0; right:0; top:138px; text-align:center; font-size:25px; opacity:0.78">${line}</p>`;
 
+async function slideBeforeAfter(browser) {
+  const popup = await popupPicture(browser, "cards");
+  const label = (x, text) => `<p style="position:absolute; left:${x}px; width:600px; top:214px; text-align:center; font-size:22px; font-weight:600; opacity:0.7">${text}</p>`;
+  return page({
+    body: `${heading("The same feed, without the noise", "Before and after switching on Calm LinkedIn.")}
+      ${label(100, "Before")}${label(740, "After")}
+      ${browserWindow({ x: 100, y: 254, width: 600, height: 600, site: fileUri(path.join(SRC, "feed-before.png")), pageColour: "#f4f2ee", siteWidth: 1280, feedCentre: 0.5 })}
+      ${browserWindow({ x: 740, y: 254, width: 600, height: 600, site: fileUri(path.join(SRC, "feed-cards.png")), pageColour: CREAM })}`,
+  });
+}
+
 async function slideCalmer(browser) {
   const popup = await popupPicture(browser, "cards");
   return page({
@@ -171,6 +182,7 @@ async function slideTwitter(browser) {
 }
 
 const SLIDES = [
+  { id: "00-before-after", make: slideBeforeAfter },
   { id: "01-calmer-linkedin", make: slideCalmer },
   { id: "02-twitter-look", make: slideTwitter },
 ];

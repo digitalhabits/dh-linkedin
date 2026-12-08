@@ -12,14 +12,17 @@ Everything a store asks for is here: texts in [listing.md](listing.md), pictures
 | `promo/small-tile-440x280.png` | small promo tile (required) | Chrome Web Store; Edge (optional) |
 | `promo/marquee-1400x560.png` | marquee (optional) | Chrome Web Store |
 | `promo/logo-300x300.png` | store logo | Edge Add-ons |
-| `source-pictures/feed-*.png` | LinkedIn with the extension on, made-up people and posts | the slides |
-| `stand-in-feed.js` | swaps real people and posts for made-up ones before a screenshot | taking new source pictures |
+| `source-pictures/feed-*.png` | Ulrik's real feed, before and with the extension on, everyone else blurred | the slides |
+| `blur-feed.js` | blurs people (names, headlines, photos) and ads out of a real LinkedIn page | taking new source pictures and the demo video |
+| `stand-in-feed.js` | older: swaps people and posts for made-up ones | not used now |
 
 To make the pictures again: `node scripts/store-assets.mjs` (needs `../digital-habits-planner` for Playwright).
 
-To take new source pictures: open linkedin.com/feed with the extension on, paste
-`stand-in-feed.js` into the console, and take the screenshot. Never use a
-picture with real people in it: their names, photos and posts are not ours to publish.
+To take new source pictures: open linkedin.com/feed, set
+`window.BLUR_FEED_KEEP = ['/in/ulrik-lyngs/', '/company/digitalhabits/']` and paste
+`blur-feed.js` into the console, then take the screenshots. Only Ulrik and the
+Centre may be shown sharp (Ulrik's OK, 8 Dec 2026): everyone else's name, headline
+and photo must be blurred, as they are not ours to publish.
 
 ## Before any store
 
