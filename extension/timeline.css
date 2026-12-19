@@ -119,11 +119,13 @@ html[data-lt] {
      the bar would swallow the scroll wheel: let the pointer through it to the
      page underneath, and catch it only on what the bar holds. */
   header:has(:is([data-testid="primary-nav"], [data-lt-nav])),
+  [data-lt-nav-wrap],
   :is([data-testid="primary-nav"], [data-lt-nav]) {
     pointer-events: none;
   }
 
-  header:has(:is([data-testid="primary-nav"], [data-lt-nav])) > :not(:is([data-testid="primary-nav"], [data-lt-nav])),
+  header:has(:is([data-testid="primary-nav"], [data-lt-nav])) > :not(:is([data-testid="primary-nav"], [data-lt-nav], [data-lt-nav-wrap])),
+  [data-lt-nav-wrap] > :not(:is([data-testid="primary-nav"], [data-lt-nav], [data-lt-nav-wrap])),
   :is([data-testid="primary-nav"], [data-lt-nav]) > * {
     pointer-events: auto;
   }
