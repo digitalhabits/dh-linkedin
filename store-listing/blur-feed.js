@@ -3,6 +3,11 @@
 // person or organisation, every photo and video, and adverts. Post text
 // stays readable.
 //
+// It does not catch a name written in plain text, such as "Well said, Anna" in a
+// comment or "Anna and millions more use Premium" in an advert. Look for those,
+// and set window.BLUR_FEED_HIDE = ['Anna'] before it runs: any short line or
+// paragraph that holds one of these words is blurred whole.
+//
 // Paste into the console on linkedin.com (or inject it from a recording
 // script). Nothing is sent anywhere; reloading the page undoes it.
 //
@@ -20,7 +25,8 @@
     [data-blur-feed-actor],
     /* older-design pages */
     .update-components-actor__meta, .presence-entity__image {
-      filter: blur(5px) !important;
+      /* 5px was not enough: a name could be made out once the picture was shrunk. */
+      filter: blur(12px) !important;
     }
     img:not([alt="LinkedIn"]), video, canvas, iframe:not([srcdoc]),
     [style*="background-image"] {
@@ -80,11 +86,24 @@
     }
   };
 
+  // The smallest element around each of the words in BLUR_FEED_HIDE.
+  const HIDE = window.BLUR_FEED_HIDE || [];
+  const markHidden = (root) => {
+    if (!HIDE.length) return;
+    const walk = document.createTreeWalker(root === document ? document.body : root, NodeFilter.SHOW_TEXT);
+    while (walk.nextNode()) {
+      if (HIDE.some((word) => walk.currentNode.data.includes(word))) {
+        walk.currentNode.parentElement?.setAttribute('data-blur-feed-actor', '');
+      }
+    }
+  };
+
   const sweep = () => {
+    markHidden(document);
     markActors();
     add(document);
     markKept(document);
-    for (const el of document.querySelectorAll('*')) if (el.shadowRoot) { add(el.shadowRoot); markKept(el.shadowRoot); }
+    for (const el of document.querySelectorAll('*')) if (el.shadowRoot) { add(el.shadowRoot); markKept(el.shadowRoot); markHidden(el.shadowRoot); }
   };
   sweep();
   setInterval(sweep, 500);
