@@ -102,7 +102,7 @@ Works in Safari on the Mac. After you open the app once, turn on Digital Habits:
 ## Firefox Add-ons
 
 - Summary: as above. Description: as above.
-- Licence: **All Rights Reserved** (no explicit licence for now; the repository has no LICENSE file).
+- Licence: **GNU General Public License v3.0** (the repository is under GPL-3.0-only).
 - Data collection: the manifest already says `"data_collection_permissions": { "required": ["none"] }`.
 - Source code: not needed. The package is not minified or built.
 - Notes to reviewer: the same as for Edge, but end with "No data is collected or sent." Firefox sends no count (`pingAllowed` in background.js returns false there), so the manifest keeps `required: ["none"]`.

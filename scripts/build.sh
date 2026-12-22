@@ -26,10 +26,13 @@ EDGE="$OUT/dh-linkedin-edge-v$VERSION.zip"
 rm -f "$MAIN" "$EDGE"
 
 (cd "$EXT" && zip -qr "$MAIN" "${FILES[@]}" -x "*.DS_Store")
+# The GPL text goes out with each copy, as the licence asks.
+(cd "$ROOT" && zip -q "$MAIN" LICENSE)
 
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 (cd "$EXT" && cp -R "${FILES[@]}" "$TMP/")
+cp "$ROOT/LICENSE" "$TMP/"
 node -e "
   const fs = require('fs');
   const file = process.argv[1];

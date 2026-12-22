@@ -26,6 +26,7 @@
 		D734817830C2ED4E00BEDD8C /* content.js in Resources */ = {isa = PBXBuildFile; fileRef = D734816F30C2ED4E00BEDD8C /* content.js */; };
 		D734817930C2ED4E00BEDD8C /* fonts in Resources */ = {isa = PBXBuildFile; fileRef = D734817030C2ED4E00BEDD8C /* fonts */; };
 		D734817A30C2ED4E00BEDD8C /* timeline.css in Resources */ = {isa = PBXBuildFile; fileRef = D734817130C2ED4E00BEDD8C /* timeline.css */; };
+		D734817C30C2ED4E00BEDD8C /* LICENSE in Resources */ = {isa = PBXBuildFile; fileRef = D734817B30C2ED4E00BEDD8C /* LICENSE */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -75,6 +76,7 @@
 		D734816F30C2ED4E00BEDD8C /* content.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = content.js; path = ../../../extension/content.js; sourceTree = "<group>"; };
 		D734817030C2ED4E00BEDD8C /* fonts */ = {isa = PBXFileReference; lastKnownFileType = folder; name = fonts; path = ../../../extension/fonts; sourceTree = "<group>"; };
 		D734817130C2ED4E00BEDD8C /* timeline.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; name = timeline.css; path = ../../../extension/timeline.css; sourceTree = "<group>"; };
+		D734817B30C2ED4E00BEDD8C /* LICENSE */ = {isa = PBXFileReference; lastKnownFileType = text; name = LICENSE; path = ../../../LICENSE; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -159,6 +161,7 @@
 				D734816F30C2ED4E00BEDD8C /* content.js */,
 				D734817030C2ED4E00BEDD8C /* fonts */,
 				D734817130C2ED4E00BEDD8C /* timeline.css */,
+				D734817B30C2ED4E00BEDD8C /* LICENSE */,
 			);
 			name = Resources;
 			path = "Digital Habits for LinkedIn Extension";
@@ -272,6 +275,7 @@
 				D734817830C2ED4E00BEDD8C /* content.js in Resources */,
 				D734817230C2ED4E00BEDD8C /* popup.js in Resources */,
 				D734817930C2ED4E00BEDD8C /* fonts in Resources */,
+				D734817C30C2ED4E00BEDD8C /* LICENSE in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
