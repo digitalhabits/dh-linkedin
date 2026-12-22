@@ -24,6 +24,11 @@ To take new source pictures: open linkedin.com/feed, set
 Centre may be shown sharp (Ulrik's OK, 8 Dec 2026): everyone else's name, headline
 and photo must be blurred, as they are not ours to publish.
 
+Before you publish a picture or video, look at it at full size and shrunk to a
+quarter: a weak blur becomes readable when it is shrunk. Look for names in plain
+text too (a comment that greets someone, an advert that names a contact), and
+hide them with `window.BLUR_FEED_HIDE` (see `blur-feed.js`).
+
 ## Before any store
 
 - [x] **Privacy policy entry.** Live at https://digitalhabits.org/privacy-policy#tools
