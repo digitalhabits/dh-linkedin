@@ -28,7 +28,7 @@ and photo must be blurred, as they are not ours to publish.
 
 - [x] **Privacy policy entry.** Live at https://digitalhabits.org/privacy-policy#tools
   (from `digital-habits-next`, the "Our Digital Focus Tools" section). Every store asks for this URL.
-- [x] **Licence.** None for now: choose "All Rights Reserved" when Firefox asks.
+- [x] **Licence.** GPL-3.0-only: choose "GNU General Public License v3.0" when Firefox asks.
 - [x] **Support email:** team@digitalhabits.org.
 - [x] **Push** the repository, so the GitHub link in the description shows the current code.
 - [x] Build the packages: `./scripts/build.sh` →
@@ -64,7 +64,7 @@ https://addons.mozilla.org/developers/: the Centre's AMO account.
 1. Submit a new add-on → "On this site" → upload `dist/dh-linkedin-v0.7.0.zip`.
    The id `dh-linkedin@digitalhabits.org` comes from the manifest.
 2. Source code: "No" (nothing is built or minified).
-3. Listing: name, summary, description, categories, licence "All Rights Reserved", support email team@digitalhabits.org, and the privacy URL.
+3. Listing: name, summary, description, categories, licence "GNU General Public License v3.0", support email team@digitalhabits.org, and the privacy URL.
 4. Screenshots and the reviewer notes; submit.
 
 ## Mac App Store

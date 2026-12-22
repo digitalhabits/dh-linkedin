@@ -79,4 +79,17 @@ The extension runs entirely in your browser. It needs no account, collects no da
 
 ## Credits
 
-The popup uses [Schibsted Grotesk](https://github.com/schibsted/schibsted-grotesk), under the SIL Open Font License (see `extension/fonts/OFL.txt`).
+The popup uses [Schibsted Grotesk](https://github.com/schibsted/schibsted-grotesk), under the SIL Open Font License (see `extension/fonts/OFL.txt`). The settings icon is from [Lucide](https://lucide.dev) (see `extension/icons/lucide-LICENSE.txt`).
+
+## Contributing
+
+Issues and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md)
+first: we ask you to accept a short contributor agreement.
+
+## Licence
+
+Copyright © Centre for Digital Habits CIC and contributors.
+
+The code is licensed under the GNU General Public License, version 3 only
+(`GPL-3.0-only`). See [`LICENSE`](LICENSE). The licence does not cover our name,
+logos and icons, or those of others. See [`NOTICE.md`](NOTICE.md).
